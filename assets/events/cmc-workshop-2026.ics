@@ -5,15 +5,16 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:cmc-workshop-20261214@allamaprabhuani.github.io
-DTSTAMP:20261126T000000Z
+SEQUENCE:1
+DTSTAMP:20261127T091625Z
 DTSTART:20261214T091500Z
 DTEND:20261214T163000Z
 SUMMARY:Ceramic Matrix Composites Workshop
-LOCATION:Engineering Building\, School of Engineering and Materials Science
- \, Queen Mary University of London\, Mile End Road\, London E1 4NS\, UK
-GEO:51.5226439;-0.0422103
-DESCRIPTION:Welcome coffee 09:15 GMT. First talk 09:30. Finish 16:30.\n
-  Department map: https://www.google.com/maps?cid=16617942267466754388
+LOCATION:GC601\, Montagu Lecture Theatre\, 6th floor\, Graduate Centre\, Qu
+ een Mary University of London\, Mile End Road\, London E1 4NS
+GEO:51.523260;-0.0418923
+DESCRIPTION:Welcome coffee 09:15 GMT. First talk 09:30. Finish 16:30.\n Gra
+ duate Centre map: https://www.google.com/maps?cid=13317326276195152470
 URL:https://is.gd/cmclondon26
 END:VEVENT
 END:VCALENDAR
