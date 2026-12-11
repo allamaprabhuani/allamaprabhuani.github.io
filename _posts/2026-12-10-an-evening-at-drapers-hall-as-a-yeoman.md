@@ -6,7 +6,7 @@ subtitle: "Receiving my award at the Christmas Court Dinner, a few months after 
 description: "Allamaprabhu Ani on the Christmas Court Dinner of the Worshipful Company of Tin Plate Workers alias Wire Workers and the travelling scholarship that supported his conference presentation."
 ---
 
-On Wednesday evening, 9 December, I accompanied Professor Ken Grattan to Drapers’ Hall for the Christmas Court Dinner of the Worshipful Company of Tin Plate Workers alias Wire Workers. I attended as a Yeoman of the Company and received my award that evening.
+On Wednesday evening, 9 December, I accompanied <a href="https://www.citystgeorges.ac.uk/about/people/academics/kenneth-grattan">Professor Kenneth Grattan <span style="font-family: 'Times New Roman', Times, serif; font-size: 0.88em; white-space: nowrap;">OBE FREng</span></a> to Drapers’ Hall for the Christmas Court Dinner of the Worshipful Company of Tin Plate Workers alias Wire Workers. I attended as a Yeoman of the Company and received my award that evening.
 
 Most of my preparations had been rather practical: finding a dinner jacket that fitted and making sure I knew where to meet Professor Grattan. Neil Lyon, the Company’s Clerk, had sent us a note about a less familiar detail. When the Master “takes wine” with the Yeomen, you stand, face her and raise your glass. I appreciated knowing what that invitation meant before I walked through the door.
 
