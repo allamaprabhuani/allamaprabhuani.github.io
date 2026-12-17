@@ -1,7 +1,7 @@
 ---
 title: "PINN Tutorial in PyTorch: Damped Oscillator, Autograd, and Inverse Problems"
 subtitle: "What can a network predict after the last observation? Compare three models of a damped oscillator."
-description: "Use PyTorch autograd to evaluate an oscillator equation, compare data-only, physics-only and hybrid training, and see how an inverse problem would be set up."
+description: "Compare three ways to model a damped oscillator, then use PyTorch to estimate frequency and damping from 12 noisy displacements."
 image:
   path: /assets/tutorials/05/hero-three-models.png
   width: 1737
@@ -14,7 +14,7 @@ tags: [pinn, physics, pytorch, autograd, scientific-ml]
 notebook: notebooks/05-pinns.ipynb
 runtime: "70 min"
 duration: "PT70M"
-hook: "Compare each prediction with the exact solution and check where the equation supplies information beyond the data."
+hook: "Can 12 noisy measurements tell us both how fast an oscillator moves through a cycle and how quickly its motion decays?"
 related:
   - title: "PyTorch autograd basics"
     url: /tutorials/01-ml-training-basics/
@@ -130,25 +130,87 @@ differential equation rather than only by the observed data.
 - Three models, same architecture: **NN (data only)**, **PINN (physics only)**, **hybrid (data + physics)**
 - Using `torch.autograd.grad` twice to evaluate the oscillator residual
 - Soft initial conditions and loss balancing
-- An inverse question: could we estimate $$\omega_0$$ and $$\zeta$$ from the observations?
+- A direct inverse fit of the natural angular frequency and damping ratio
 - A pointer at **neural operators** — what comes when one trained model needs to solve a *family* of problems
 
-## Why this matters for my own research
+## Estimating frequency and damping from displacement
 
-In the forward problem we know the frequency and damping and predict
-displacement. In the **inverse problem** we measure displacement and
-ask which frequency and damping could explain it.
+In the forward problem we know the coefficients and predict motion.
+Now we observe motion and ask which coefficients explain it.
 
-The notebook keeps both coefficients fixed. To estimate them, we would
-replace the constants in the residual with trainable parameters and
-optimise them alongside the network weights. The residual depends directly
-on the coefficients; the observations constrain the displacement curve.
-The notebook does not test whether the 12 points identify both coefficients.
+Run sections 1, 2 and 7 of the [notebook](/notebooks/05-pinns.html#inverse-fit).
+This example uses the notebook's $$4\pi$$ oscillator, not the $$2\pi$$
+oscillator shown above. We take 12 equally spaced displacements over
+$$[0,0.4]$$ and add independent Gaussian noise with standard deviation
+0.02 (NumPy seed 0).
 
-In [PhAST](/research/phast/), the inverse question is which fracture
-toughness $$G_c$$ explains observed displacements. Here the distinction
-is how we predict displacement: PhAST differentiates through a numerical
-fracture solver, while the PINN fits a network subject to an equation.
+We assume no forcing, known initial conditions $$u(0)=1$$ and
+$$u'(0)=0$$, and an underdamped oscillator. Because we know the exact
+solution, we can differentiate it directly. **This is a least-squares
+fit of two coefficients, not an inverse PINN.** L-BFGS minimises the mean
+squared difference between predicted and observed displacements.
+
+| Quantity | Start | Ground truth | Estimate |
+| :--- | ---: | ---: | ---: |
+| Natural angular frequency $$\omega_0$$ | 10 | 12.5664 | 12.5749 |
+| Damping ratio $$\zeta$$ | 0.10 | 0.0500 | 0.0513 |
+
+The displacement RMSE on the fitted observations fell from **0.345116
+to 0.023663**. The relative error was below 0.1% for frequency and about
+2.6% for damping. This single fit does not establish uniqueness or
+predictive accuracy on new measurements.
+
+<details>
+<summary>PyTorch fit using the observations from notebook section 2</summary>
+
+```python
+# Run sections 1 and 2 first. No network training is needed.
+t_obs = torch.from_numpy(t_data_np).double()
+y_obs = torch.from_numpy(u_data_np).double()
+start = torch.tensor([10.0, 0.10], dtype=torch.float64)
+raw = torch.stack([start[0].log(), start[1].logit()]).requires_grad_()
+
+def coefficients():
+    return raw[0].exp(), raw[1].sigmoid()
+
+def mse():
+    omega, zeta = coefficients()
+    decay = zeta * omega
+    wd = omega * torch.sqrt(1 - zeta**2)
+    phase = wd * t_obs
+    pred = torch.exp(-decay * t_obs) * (
+        phase.cos() + decay / wd * phase.sin()
+    )
+    return (pred - y_obs).square().mean()
+
+solver = torch.optim.LBFGS([raw], max_iter=80, line_search_fn="strong_wolfe",
+                           tolerance_grad=1e-10, tolerance_change=1e-14)
+
+def closure():
+    solver.zero_grad()
+    loss = mse()
+    loss.backward()
+    return loss
+
+before = mse().sqrt().item()
+solver.step(closure)
+with torch.no_grad():
+    print("parameter   start    truth      fit    abs error")
+    for name, initial, truth, fit in zip(
+        ["omega0", "zeta"], start, [OMEGA0, ZETA], coefficients()
+    ):
+        print(f"{name:9} {initial:7.4f} {truth:8.4f} {fit:8.4f} {abs(fit-truth):10.4f}")
+    print(f"Observation RMSE: {before:.6f} -> {mse().sqrt():.6f}")
+```
+
+</details>
+
+Try changing only the initial frequency. Does the optimiser reach the
+same minimum?
+
+In [PhAST](/research/phast/), the unknown is fracture toughness $$G_c$$.
+We again compare predicted and measured displacements, but differentiate
+through a numerical fracture solver instead of an exact solution.
 
 ## Where to go after PINNs
 

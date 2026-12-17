@@ -280,8 +280,54 @@ Consider using tensor.detach() first. (Triggered internally at /Users/runner/wor
 <div class="cell border-box-sizing text_cell rendered" id="cell-id=3d364708"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="7.-Why-this-matters-%E2%80%94-inverse-problems">7. Why this matters — inverse problems<a class="anchor-link" href="#7.-Why-this-matters-%E2%80%94-inverse-problems">¶</a></h2><p>The forward runs keep the natural frequency and damping ratio fixed. Could the 12 noisy displacements identify both? To test this, replace OMEGA0 and ZETA in the residual with trainable parameters and include them in the optimiser alongside the network weights. The residual supplies gradients for the coefficients, while the measurements constrain the fitted curve. This notebook does not perform that fit or establish recovery.</p>
-<p>In <a href="/research/phast/">PhAST</a>, the unknown is fracture toughness. Instead of fitting a network to an equation, we differentiate through a numerical fracture solver to compare predicted and observed displacements.</p>
+<h2 id="7.-Why-this-matters-%E2%80%94-inverse-problems">7. Estimating frequency and damping from displacement<a class="anchor-link" href="#7.-Why-this-matters-%E2%80%94-inverse-problems">¶</a></h2>
+<p>Can we estimate the natural angular frequency and damping ratio from just 12 noisy displacements? Run sections 1 and 2, then this cell. The notebook uses an angular frequency of 4π, not the 2π used in the tutorial figures. NumPy seed 0 fixes the independent Gaussian noise (standard deviation 0.02) at 12 equally spaced times from 0 to 0.4.</p>
+<p>Assume an unforced, underdamped oscillator with known initial displacement 1 and velocity 0. We fit the exact solution directly, without training a PINN. L-BFGS minimises the mean squared displacement error. The exponential keeps the frequency positive and the sigmoid bounds the damping ratio between zero and one. The fit starts at 10 and 0.10. The true coefficients enter only when generating the data and scoring the estimates.</p>
+<div class="highlight"><pre id="inverse-fit"><code># Run sections 1 and 2 first. No network training is needed.
+t_obs = torch.from_numpy(t_data_np).double()
+y_obs = torch.from_numpy(u_data_np).double()
+start = torch.tensor([10.0, 0.10], dtype=torch.float64)
+raw = torch.stack([start[0].log(), start[1].logit()]).requires_grad_()
+
+def coefficients():
+    return raw[0].exp(), raw[1].sigmoid()
+
+def mse():
+    omega, zeta = coefficients()
+    decay = zeta * omega
+    wd = omega * torch.sqrt(1 - zeta**2)
+    phase = wd * t_obs
+    pred = torch.exp(-decay * t_obs) * (
+        phase.cos() + decay / wd * phase.sin()
+    )
+    return (pred - y_obs).square().mean()
+
+solver = torch.optim.LBFGS([raw], max_iter=80, line_search_fn="strong_wolfe",
+                           tolerance_grad=1e-10, tolerance_change=1e-14)
+
+def closure():
+    solver.zero_grad()
+    loss = mse()
+    loss.backward()
+    return loss
+
+before = mse().sqrt().item()
+solver.step(closure)
+with torch.no_grad():
+    print("parameter   start    truth      fit    abs error")
+    for name, initial, truth, fit in zip(
+        ["omega0", "zeta"], start, [OMEGA0, ZETA], coefficients()
+    ):
+        print(f"{name:9} {initial:7.4f} {truth:8.4f} {fit:8.4f} {abs(fit-truth):10.4f}")
+    print(f"Observation RMSE: {before:.6f} -> {mse().sqrt():.6f}")</code></pre></div>
+<pre id="inverse-output">parameter   start    truth      fit    abs error
+omega0    10.0000  12.5664  12.5749     0.0086
+zeta       0.1000   0.0500   0.0513     0.0013
+Observation RMSE: 0.345116 -&gt; 0.023663
+</pre>
+<p>The angular frequency estimate is within 0.1% of the true value, while the damping ratio differs by about 2.6%. Errors are calculated before rounding. The RMSE is measured on the same observations used for fitting. One noise sample and one starting point do not establish unique recovery or performance on unseen data.</p>
+<p>Try changing only the initial frequency and rerunning this cell. Do you reach the same minimum?</p>
+<p>In <a href="/research/phast/">PhAST</a>, we also compare predicted and observed displacements, but the unknown is fracture toughness and the forward model is a numerical fracture solver rather than an exact oscillator solution.</p>
 </div>
 </div>
 </div>

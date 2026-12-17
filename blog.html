@@ -1,23 +1,35 @@
 ---
 layout: default
-title: Blog on Computational Mechanics and Scientific Machine Learning
-description: Notes from Allamaprabhu Ani on computational mechanics, phase-field fracture, scientific machine learning, and research engineering.
+title: Blog on research and life beyond the lab
+description: Allamaprabhu Ani writes about fracture mechanics, scientific machine learning, open source projects and life beyond the lab.
 permalink: /blog/
+research_slugs:
+  - wccm-eccomas-2026
 ---
 <header class="blog-header">
   <h1>Blog</h1>
-  <p class="muted">Notes on computational mechanics, scientific machine learning, research software, and the work behind them.</p>
+  <p class="muted">I write about how cracks grow, what we can learn from simulations and, occasionally, what I get up to away from my research.</p>
 </header>
 
 {% assign listed_posts = site.posts | where_exp: "post", "post.hide_from_blog != true" %}
 {% if listed_posts.size == 0 %}
 <p class="muted">No posts yet. Check back soon.</p>
 {% else %}
-<ul class="post-list">
+<h2>All posts</h2>
+<ul class="post-list" role="list">
   {% for post in listed_posts %}
+  {% if post.tags contains "research" or post.tags contains "phase-field" or page.research_slugs contains post.slug %}
+    {% assign kind = "Research" %}
+  {% else %}
+    {% assign kind = "Personal and professional writing" %}
+  {% endif %}
+  {% assign heading = post.title | replace: "The Case for Agent-Native Infrastructure", "The case for agent-native infrastructure" %}
   <li>
-    <p class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</p>
-    <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+    <p class="post-meta" style="text-transform: none; letter-spacing: 0;">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %B %Y" }}</time>
+      <span aria-hidden="true">&middot;</span> {{ kind }}
+    </p>
+    <h3><a href="{{ post.url | relative_url }}">{{ heading | escape }}</a></h3>
     {% if post.subtitle %}<p class="muted">{{ post.subtitle }}</p>
     {% elsif post.excerpt %}<p class="muted">{{ post.excerpt | strip_html | truncate: 200 }}</p>{% endif %}
   </li>

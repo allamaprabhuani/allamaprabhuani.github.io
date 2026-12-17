@@ -1,32 +1,33 @@
 ---
 layout: default
-title: Research in computational fracture mechanics
-description: Allamaprabhu Ani studies how cracks grow, what fracture measurements reveal about materials, and how to test machine learning models for fracture.
+title: Differentiable simulation and scientific machine learning
+description: Allamaprabhu Ani studies dynamic fracture, differentiable finite elements, inverse problems and the evaluation of machine learning models in mechanics.
 permalink: /research/
 image: /assets/blog/annotated-phase-field/fig1-sharp-vs-diffuse.png
 ---
 <header class="blog-header">
   <h1>Research</h1>
-  <p class="muted">I study how cracks grow and what we can learn about a material by observing it fracture.</p>
+  <p class="muted">My research connects numerical simulation, inverse problems and machine learning. Fracture is a demanding test: a small difference in material properties can change the path of a crack. Can we work backwards from the damage we observe to infer those properties?</p>
 </header>
 
 <section>
-  <h2>How does a crack find its path?</h2>
-  <p>As a crack grows, it changes how the surrounding material carries load. That redistribution of stress influences where the crack goes next. I use phase-field models to follow this process without prescribing the crack path.</p>
+  <h2>Predicting where a crack will go</h2>
+  <p>A growing crack redistributes stress around its tip. In a perforated plate, each hole changes that stress field. Can a model predict how the crack connects the holes without prescribing its path?</p>
   <figure class="tutorial-fig">
-    <img src="{{ page.image | relative_url }}" alt="A narrow red line represents a sharp crack on the left. A band of gradually varying damage represents the same crack on the right.">
-    <figcaption>The phase-field model spreads damage over a narrow band. A smaller length scale makes the band narrower, so the mesh must be fine enough to resolve it.</figcaption>
+    <a href="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/assets/perforated_microstructure_damage.png"><img src="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/assets/perforated_microstructure_damage.png" alt="Four frames show a bright damage band advancing from the left along a row of holes in a plate."></a>
+    <figcaption>Dynamic fracture in a perforated plate. In this public PhAST example, the bright band marks damaged material. Read from left to right as the crack advances.</figcaption>
   </figure>
-  <p>I develop <a href="{{ '/research/phast/' | relative_url }}">PhAST</a> to simulate fracture and study how changes in material properties affect the predicted response.</p>
+  <p>I lead development of <a href="{{ '/research/phast/' | relative_url }}">PhAST</a>, a PyTorch finite element solver. Our <a href="{{ '/publications/phast/' | relative_url }}">paper</a> examines dynamic and quasi-static fracture, including impact and crack branching. The <a href="{{ '/research/phast/#performance' | relative_url }}">timing comparison</a> measures the cost of advancing the simulation by one step.</p>
 </section>
 
 <section>
-  <h2>What can we infer from a test?</h2>
-  <p>Two material models can produce similar force readings while predicting different crack paths. I am interested in when measuring displacement across the specimen can help distinguish between explanations that fit the same load curve.</p>
+  <h2>Learning material properties from motion</h2>
+  <p>How much energy does it take to create new crack surface? We estimated this quantity from synthetic displacement readings, using a coarser mesh for the estimate than for the observations. We then checked the predicted motion at points excluded from the fit.</p>
+  <p>The method that came closest to the true fracture energy was not the one that best predicted motion at those points. <a href="{{ '/research/phast/#inverse' | relative_url }}">Compare the two estimates</a>.</p>
 </section>
 
 <section>
-  <h2>When does a learned model generalise?</h2>
-  <p>A predictor can look accurate on a specimen where the crack runs straight. A more revealing test is whether it predicts a change in direction when the material layout changes. Our <a href="{{ '/publications/fracture-review/' | relative_url }}">review of machine learning in fracture and damage mechanics</a> examines how researchers evaluate these models.</p>
+  <h2>Evaluating machine learning for fracture</h2>
+  <p>A model can match the peak load yet put the crack in the wrong place. The choice of test depends on what the prediction will be used for. Our <a href="{{ '/publications/fracture-review/' | relative_url }}">review of machine learning in fracture and damage mechanics</a> examines how researchers use and validate learned models.</p>
   <p><a href="{{ '/publications/' | relative_url }}">All publications</a> &middot; <a href="{{ '/software/' | relative_url }}">Research software</a></p>
 </section>

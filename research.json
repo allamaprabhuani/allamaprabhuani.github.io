@@ -1,0 +1,6 @@
+---
+layout: null
+sitemap: false
+---
+{% assign profile = site.pages | where: 'landing', true | first %}
+{% include research-graph.json description=profile.description %}

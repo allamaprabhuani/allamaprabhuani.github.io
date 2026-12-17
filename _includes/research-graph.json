@@ -1,0 +1,109 @@
+[
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://allamaprabhuani.github.io/",
+  "mainEntity": {
+  "@type": "Person",
+  "@id": "https://allamaprabhuani.github.io/#person",
+  "name": "Allamaprabhu Ani",
+  "alternateName": ["Allamaprabhu Somashekhar Ani", "Allamaprabhu S Ani", "A. S. Ani", "ಅಲ್ಲಮಪ್ರಭು ಅಣಿ"],
+  "url": "https://allamaprabhuani.github.io/",
+  "image": "https://allamaprabhuani.github.io/assets/me.jpg",
+  "email": "allamaprabhuani@gmail.com",
+  "description": {{ include.description | jsonify }},
+  "jobTitle": "Doctoral researcher",
+  "affiliation": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "City St George's, University of London",
+      "url": "https://www.city.ac.uk/"
+    }
+  ],
+  "knowsAbout": ["Computational mechanics", "Scientific machine learning", "Phase-field fracture", "Finite element analysis", "Differentiable simulation", "Inverse problems", "Composite materials", "PyTorch"],
+  "worksFor": {
+    "@type": "CollegeOrUniversity",
+    "name": "City St George's, University of London",
+    "url": "https://www.city.ac.uk/"
+  },
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "National Institute of Technology Silchar"},
+    {"@type": "CollegeOrUniversity", "name": "Visvesvaraya Technological University"}
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ORCID",
+    "value": "0000-0003-1039-7622",
+    "url": "https://orcid.org/0000-0003-1039-7622"
+  },
+  "sameAs": [
+    "https://orcid.org/0000-0003-1039-7622",
+    "https://openalex.org/A5067332850",
+    "https://github.com/allamaprabhuani",
+    "https://scholar.google.com/citations?user=dX3xKGsAAAAJ",
+    "https://www.researchgate.net/profile/Allamaprabhu-Ani-2",
+    "https://www.linkedin.com/in/allamaprabhu-ani",
+    "https://www.citystgeorges.ac.uk/about/people/research-students/allamaprabhu-ani"
+  ]
+  }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Machine learning for computational fracture and damage mechanics: status and perspectives",
+  "headline": "Machine learning for computational fracture and damage mechanics: status and perspectives",
+  "datePublished": "2026-02-07",
+  "isPartOf": {
+    "@type": "Periodical",
+    "name": "Engineering Fracture Mechanics",
+    "issn": "0013-7944",
+    "publisher": {"@type": "Organization", "name": "Elsevier"}
+  },
+  "author": [
+    {"@id": "https://allamaprabhuani.github.io/#person"},
+    {"@type": "Person", "name": "R. Nakka"},
+    {"@type": "Person", "name": "G. Subhash"},
+    {"@type": "Person", "name": "Jean-François Molinari", "url": "https://www.epfl.ch/labs/lsms/"},
+    {"@type": "Person", "name": "Sathiskumar Anusuya Ponnusami", "url": "https://www.saponnusami.com/"}
+  ],
+  "url": "https://www.sciencedirect.com/science/article/pii/S0013794425009798",
+  "identifier": "https://doi.org/10.1016/j.engfracmech.2025.111778",
+  "keywords": "machine learning, fracture mechanics, damage mechanics, neural networks, review"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "PhAST: A differentiable, matrix-free finite-element solver for dynamic phase-field fracture: Formulation, benchmarks, and inverse analysis",
+  "headline": "PhAST: A differentiable, matrix-free finite-element solver for dynamic phase-field fracture: Formulation, benchmarks, and inverse analysis",
+  "publisher": {"@type": "Organization", "name": "Elsevier"},
+  "isPartOf": {"@type": "Periodical", "name": "Computer Methods in Applied Mechanics and Engineering"},
+  "author": [
+    {"@id": "https://allamaprabhuani.github.io/#person"},
+    {"@type": "Person", "name": "Jean-François Molinari", "url": "https://www.epfl.ch/labs/lsms/"},
+    {"@type": "Person", "name": "Ghatu Subhash"},
+    {"@type": "Person", "name": "Sathiskumar Anusuya Ponnusami", "url": "https://www.saponnusami.com/"}
+  ],
+  "url": "https://doi.org/10.1016/j.cma.2026.119547",
+  "identifier": "https://doi.org/10.1016/j.cma.2026.119547",
+  "keywords": "phase-field fracture, PyTorch, differentiable simulation, matrix-free finite elements, inverse analysis"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "PhAST",
+  "alternateName": "Phase-field Autograd Solver in Torch",
+  "description": "A PyTorch-native matrix-free differentiable solver for phase-field fracture and finite-element benchmarks.",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "PyTorch",
+  "url": "https://cems-lab.github.io/PhAST/",
+  "codeRepository": "https://github.com/CEMS-Lab/PhAST",
+  "author": [
+    {"@id": "https://allamaprabhuani.github.io/#person"},
+    {"@type": "Person", "name": "Jean-François Molinari", "url": "https://www.epfl.ch/labs/lsms/"},
+    {"@type": "Person", "name": "Ghatu Subhash"},
+    {"@type": "Person", "name": "Sathiskumar Anusuya Ponnusami", "url": "https://www.saponnusami.com/"}
+  ],
+  "citation": "https://doi.org/10.1016/j.cma.2026.119547",
+  "keywords": "PyTorch, phase-field fracture, differentiable simulation, scientific machine learning, finite elements"
+}
+]

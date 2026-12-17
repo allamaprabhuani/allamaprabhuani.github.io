@@ -1,29 +1,45 @@
 ---
 layout: default
 title: PhAST and differentiable fracture simulation
-description: How PhAST uses matrix-free finite elements and PyTorch to simulate fracture and estimate material properties from observations.
+description: Dynamic crack branching, performance benchmarks and cross-mesh fracture energy estimation with PhAST, a matrix-free PyTorch finite element solver.
 permalink: /research/phast/
-image: /assets/blog/annotated-phase-field/fig5-gc-recovery.png
+image: https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/assets/dynamic_timing_comparison.png
 ---
 <header class="blog-header">
   <h1>PhAST</h1>
-  <p class="muted">I lead development of PhAST, an open-source finite element solver for phase-field fracture in PyTorch.</p>
-  <p><a href="https://cems-lab.github.io/PhAST/">Documentation</a> &middot; <a href="https://github.com/CEMS-Lab/PhAST">Source code</a> &middot; <a href="{{ '/publications/phast/' | relative_url }}">PhAST paper</a></p>
+  <p class="muted">I lead development of PhAST, an open-source PyTorch solver for phase-field fracture. The same finite element model predicts how a crack grows and supplies gradients for estimating material properties.</p>
+  <p><a href="{{ '/publications/phast/' | relative_url }}">Journal paper</a> &middot; <a href="https://cems-lab.github.io/PhAST/paper-reproduction.html">Recorded results</a> &middot; <a href="https://github.com/CEMS-Lab/PhAST">Source code</a></p>
 </header>
 
-<section>
-  <h2>From material properties to a load curve</h2>
-  <p>Given a specimen, its material properties and an applied displacement, the solver computes how the specimen deforms and where damage develops. The reaction force at each loading step gives a point on the load curve.</p>
-  <p>PhAST uses a matrix-free formulation. It computes the action of the finite element operator from element contributions without storing a global stiffness matrix.</p>
+<section id="forward">
+  <h2>Simulating impact and crack branching</h2>
+  <p>In a phase-field model, a narrow band of damage represents the crack. As damage grows, the material loses stiffness and the stress field changes. A single band can split into branches without the solver having to track each tip separately.</p>
+  <figure class="tutorial-fig">
+    <img src="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/assets/b7_crack_branching_evolution.gif" alt="Time sequence of the damage field as a propagating crack splits into branches.">
+    <figcaption>Dynamic crack branching in the <a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303/examples/dynamic/B7_dynamic_crack_branching_comsol">public PhAST example</a>. The animation shows the simulated damage field, not an experimental recording.</figcaption>
+  </figure>
+  <p>The Kalthoff-Winkler impact test examines crack growth from a notch under rapid loading. In contrast, the quasi-static examples follow the load and displacement as a notched specimen or a plate with a hole deforms.</p>
 </section>
 
-<section>
-  <h2>Working backwards from observations</h2>
-  <p>Suppose the fracture energy <i>G</i><sub>c</sub> is unknown. Start with a trial value and compare the simulated load curve with a target curve. Differentiating the mismatch with respect to <i>G</i><sub>c</sub> tells an optimiser which way to adjust the estimate.</p>
+<section id="performance">
+  <h2>What does a time step cost?</h2>
+  <p>PhAST computes forces element by element and sums their contributions at shared nodes. This avoids assembling a global stiffness matrix in the explicit mechanics loop.</p>
   <figure class="tutorial-fig">
-    <img src="{{ page.image | relative_url }}" alt="The estimate of fracture energy approaches a known reference value over successive optimisation steps.">
-    <figcaption>Illustrative recovery of fracture energy from a synthetic load curve. Recovering a known value in this example does not establish that a measured curve uniquely determines the fracture energy.</figcaption>
+    <a href="{{ page.image }}"><img loading="lazy" src="{{ page.image }}" alt="Median time per step on a logarithmic scale. PhAST took less time than Akantu and FEniCS in both recorded runs."></a>
+    <figcaption>Median wall time per step for single-edge notched tension (SENT) and Kalthoff-Winkler impact. Lower is faster. <a href="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/assets/dynamic_timing_comparison.csv">Timing data (CSV)</a></figcaption>
   </figure>
-  <p>The <a href="{{ '/publications/phast/' | relative_url }}">published study</a> describes the formulation, dynamic and quasi-static benchmarks, and gradient-based inverse analysis.</p>
+  <p>For impact, the median step took 20.2 ms in PhAST, 203.0 ms in Akantu and 224.7 ms in FEniCS. These timings describe the tested configurations. They do not predict the speedup on another machine or the cost of differentiating a simulation.</p>
+</section>
+
+<section id="inverse">
+  <h2>Estimating fracture energy from displacement</h2>
+  <p>We generated synthetic displacement readings on a 0.125 mm mesh and fitted the fracture energy <i>G</i><sub>c</sub> on a coarser 0.1875 mm mesh. This tests whether recovery still works when the two simulations discretise the specimen differently.</p>
+  <p>The gradient-based fit started at 0.006 N/mm, twice the known value. Automatic differentiation supplied the sensitivity of the displacement mismatch to <i>G</i><sub>c</sub>. For comparison, Brent&rsquo;s method searched over the same single parameter without gradients.</p>
+  <ul class="stack">
+    <li><b>Automatic differentiation</b><span class="brag-aside">2.22% error in fracture energy and 0.99% relative displacement error at points excluded from fitting.</span></li>
+    <li><b>Brent&rsquo;s method</b><span class="brag-aside">1.65% error in fracture energy and 1.21% relative displacement error at the same check points.</span></li>
+  </ul>
+  <p>Brent&rsquo;s estimate was closer to the known fracture energy. The gradient-based estimate predicted motion more accurately at the check points. Neither displacement error measures accuracy across the whole plate.</p>
+  <p><a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303/examples/inverse/cross_mesh_toughness">Cross-mesh calculation</a> &middot; <a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303/reproduction/cmame_2026">Glass and alumina inversion histories</a></p>
   <p><a href="{{ '/research/' | relative_url }}">Research overview</a> &middot; <a href="{{ '/publications/' | relative_url }}">All publications</a></p>
 </section>
