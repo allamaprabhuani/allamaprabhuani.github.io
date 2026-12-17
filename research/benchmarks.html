@@ -1,0 +1,59 @@
+---
+layout: default
+title: PhAST benchmarks and reproducible examples
+description: Check dynamic crack branching, repeat a cross-mesh fracture energy estimate and inspect recorded PhAST performance data.
+permalink: /research/benchmarks/
+image: https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/assets/dynamic_timing_comparison.png
+---
+<header class="blog-header">
+  <p class="footer-kicker"><a href="{{ '/research/phast/' | relative_url }}">PhAST</a> &middot; Reproducibility</p>
+  <h1>PhAST benchmarks</h1>
+  <p class="muted">These examples distinguish checking a saved result from running the solver again. All numbers below come from the linked PhAST records.</p>
+</header>
+
+<section>
+  <h2>Set up the examples</h2>
+  <p>Use the <a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303">PhAST 0.18.0 source at revision 599157f</a>. From the extracted repository root, in a fresh Python 3.11 environment, follow the <a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303/docs/install.md">installation guide</a> and check the available devices.</p>
+  <pre style="overflow-x:auto"><code>python -m pip install -e .
+python -m phast doctor</code></pre>
+</section>
+
+<section id="branching">
+  <h2>When does the crack branch?</h2>
+  <p>Opposing tractions pull apart a notched plate. The public branching example records the first split at <strong>79.20 &micro;s</strong>, within the specified 20% tolerance around 68.2 &micro;s. This checks the timing of one event, not agreement over the entire crack path.</p>
+  <figure class="tutorial-fig">
+    <img src="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/examples/dynamic/B7_dynamic_crack_branching_comsol/damage_final.png" alt="Final simulated damage field in the notched plate after crack branching.">
+    <figcaption>Final damage in the <a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303/examples/dynamic/B7_dynamic_crack_branching_comsol">public branching example</a>. Its repository label is B7; the corresponding <a href="https://cems-lab.github.io/PhAST/paper-reproduction.html">paper benchmark</a> is B3.</figcaption>
+  </figure>
+  <p>Validate the input without solving, then run five steps to check that the solver starts. Neither command reproduces branching.</p>
+  <pre style="overflow-x:auto"><code>case_dir=examples/dynamic/B7_dynamic_crack_branching_comsol
+python -m phast run "$case_dir/config.yaml" --validate-only
+python -m phast run "$case_dir/config.yaml" \
+  --num_steps 5 --output_dir runs/branching_quick</code></pre>
+  <p>The full reference run used 183,941 steps on an 80 GB NVIDIA A100. To run the full <a href="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/examples/dynamic/B7_dynamic_crack_branching_comsol/config.yaml">configuration</a>, omit the step limit and use a separate output directory.</p>
+  <pre style="overflow-x:auto"><code>python -m phast run "$case_dir/config.yaml" \
+  --output_dir runs/branching_full</code></pre>
+</section>
+
+<section id="inverse">
+  <h2>Can a coarser mesh recover fracture energy?</h2>
+  <p>The <a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303/examples/inverse/cross_mesh_toughness">inverse example</a> uses synthetic displacement readings from a 0.125 mm mesh. The fit uses a 0.1875 mm mesh and starts at twice the known fracture energy of 0.003 N/mm.</p>
+  <p>Check the <a href="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/examples/inverse/cross_mesh_toughness/recorded_results.json">recorded values</a> without running a simulation:</p>
+  <pre style="overflow-x:auto"><code>python examples/inverse/cross_mesh_toughness/run.py --verify-only</code></pre>
+  <p>To repeat the gradient-based fit and plot the new result:</p>
+  <pre style="overflow-x:auto"><code>inv=examples/inverse/cross_mesh_toughness
+python "$inv/run.py" --profile full --output-dir runs/cross_mesh_full
+python "$inv/plot.py" --output-dir runs/cross_mesh_full</code></pre>
+  <ul class="stack">
+    <li><b>Automatic differentiation</b><span class="brag-aside">Recovered 0.00293339 N/mm (2.22% error). Relative displacement error at the 88 points excluded from fitting was 0.99%.</span></li>
+    <li><b>Brent&rsquo;s scalar search</b><span class="brag-aside">Recovered 0.00295045 N/mm (1.65% error). Displacement error at the same points was 1.21%.</span></li>
+  </ul>
+  <p>The driver repeats only the gradient-based fit. Its result can differ slightly from the paper record. The check points test selected displacements, not the entire field or performance on experimental data.</p>
+</section>
+
+<section id="timings">
+  <h2>How long does a time step take?</h2>
+  <p>The <a href="https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949ea8f4eab69d47303/assets/dynamic_timing_comparison.csv">timing summary</a> reports median PhAST step times of <strong>6.53 ms</strong> for single-edge notched tension and <strong>20.20 ms</strong> for Kalthoff-Winkler impact. These are separate runs from the branching example.</p>
+  <p>Compare the <a href="{{ '/research/phast/#performance' | relative_url }}">timings for all three solvers</a> under the <a href="https://github.com/CEMS-Lab/PhAST/tree/599157fa2ada71887ce59949ea8f4eab69d47303/docs/performance-reproducibility.md">reported performance conditions</a>. A median step time is not the total runtime or a hardware-independent speedup.</p>
+  <p><a href="{{ '/publications/phast/' | relative_url }}">Paper and citation</a> &middot; <a href="https://cems-lab.github.io/PhAST/paper-reproduction.html">What the public release reproduces</a></p>
+</section>

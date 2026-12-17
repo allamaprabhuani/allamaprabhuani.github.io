@@ -1,0 +1,34 @@
+---
+layout: default
+title: PhAST research contributions and collaborators
+description: Allamaprabhu Ani's contribution to PhAST, with the CMAME author roles, institutional affiliations, archived software and numerical evidence.
+permalink: /research/contributions/
+---
+<header class="blog-header">
+  <p class="footer-kicker"><a href="/research/">Research</a> &middot; <a href="/research/phast/">PhAST</a></p>
+  <h1>Who developed PhAST?</h1>
+  <p>I led software development for PhAST, a finite element solver that simulates how cracks grow. I also analysed the numerical results, prepared the figures and wrote the first draft of our <a href="/publications/phast/">CMAME paper</a>.</p>
+</header>
+
+<article class="narrative-cv">
+  <section id="evidence">
+    <h2>From software to evidence</h2>
+    <p><strong>Solver implementation.</strong> I implemented the fracture model in PyTorch. The solver computes forces within each element and adds them at shared nodes, avoiding a global stiffness matrix in the explicit mechanics step. The <a href="https://github.com/CEMS-Lab/PhAST">source code</a> is public. The <a href="https://doi.org/10.5281/zenodo.23984871">archived release</a> preserves the code and data associated with the paper.</p>
+    <p><strong>Numerical checks.</strong> We compared crack positions and evolving fields with other solvers on matched problems. The <a href="/research/benchmarks/">fracture benchmarks</a> and <a href="/research/phast/#performance">timing comparisons</a> address separate questions: do the calculations agree, and how long does a step take?</p>
+    <p><strong>Inverse analysis.</strong> We estimated fracture energy from synthetic displacements using a different mesh for the fit. The gradient-based estimate had a 2.22% error, compared with 1.65% for Brent&rsquo;s method. Yet the gradient-based fit predicted displacement more accurately at points excluded from fitting. <a href="/research/phast/#inverse">Compare both error measures</a>.</p>
+  </section>
+
+  <section id="credit">
+    <h2>CMAME author contributions</h2>
+    <p>The roles below summarise the CRediT statement in <a href="https://doi.org/10.1016/j.cma.2026.119547"><em>Computer Methods in Applied Mechanics and Engineering</em>, 464, 119547</a>. The institutions are the <a href="https://arxiv.org/pdf/2606.23458#page=1">affiliations listed on the preprint</a>.</p>
+    <h3>Allamaprabhu Ani and Sathiskumar A. Ponnusami</h3>
+    <p class="muted">City St George&rsquo;s, University of London, and Queen Mary University of London</p>
+    <p>We shared conceptualization, methodology and validation. Our other roles were:</p>
+    <ul>
+      <li><strong>Allamaprabhu Ani:</strong> software, investigation, formal analysis, visualization and writing the original draft.</li>
+      <li><strong>Sathiskumar A. Ponnusami:</strong> supervision, resources, funding acquisition, and manuscript review and editing.</li>
+    </ul>
+    <h3>Jean-Fran&ccedil;ois Molinari and Ghatu Subhash</h3>
+    <p><strong>Jean-Fran&ccedil;ois Molinari</strong> (&Eacute;cole polytechnique f&eacute;d&eacute;rale de Lausanne, EPFL) and <strong>Ghatu Subhash</strong> (University of Florida) both contributed to investigation, validation, and manuscript review and editing.</p>
+  </section>
+</article>

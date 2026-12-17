@@ -1,0 +1,28 @@
+---
+layout: default
+title: Site map
+description: Browse Allamaprabhu Ani’s research projects, publications, software, talks, teaching, tutorials and articles.
+permalink: /site-map/
+---
+<header class="blog-header">
+  <h1>Site map</h1>
+  <p class="muted">Allamaprabhu Ani · <a href="/research.json">Research profile (JSON-LD)</a> · <a href="/feed.xml">Article feed</a></p>
+</header>
+{% assign entries = site.pages | concat: site.posts | concat: site.tutorials | sort: 'url' %}
+{% assign groups = 'Portfolio|Research|Publications|Tutorials|Blog' | split: '|' %}
+{% for group in groups %}
+<section>
+  <h2>{{ group }}</h2>
+  <ul>
+  {% for entry in entries %}
+    {% unless entry.layout and entry.sitemap != false %}{% continue %}{% endunless %}
+    {% if entry.robots contains 'noindex' or entry.url == page.url %}{% continue %}{% endif %}
+    {% assign section = entry.url | split: '/' | slice: 1 | first | capitalize %}
+    {% unless groups contains section %}{% assign section = 'Portfolio' %}{% endunless %}
+    {% if section == group %}
+    <li><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}

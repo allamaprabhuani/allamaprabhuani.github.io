@@ -67,6 +67,7 @@
     {"@type": "Person", "name": "Sathiskumar Anusuya Ponnusami", "url": "https://www.saponnusami.com/"}
   ],
   "url": "https://www.sciencedirect.com/science/article/pii/S0013794425009798",
+  "@id": "https://doi.org/10.1016/j.engfracmech.2025.111778",
   "identifier": "https://doi.org/10.1016/j.engfracmech.2025.111778",
   "keywords": "machine learning, fracture mechanics, damage mechanics, neural networks, review"
 },
@@ -84,12 +85,19 @@
     {"@type": "Person", "name": "Sathiskumar Anusuya Ponnusami", "url": "https://www.saponnusami.com/"}
   ],
   "url": "https://doi.org/10.1016/j.cma.2026.119547",
+  "@id": "https://doi.org/10.1016/j.cma.2026.119547",
   "identifier": "https://doi.org/10.1016/j.cma.2026.119547",
   "keywords": "phase-field fracture, PyTorch, differentiable simulation, matrix-free finite elements, inverse analysis"
 },
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
+  "@id": "https://allamaprabhuani.github.io/research/phast/#software",
+  "subjectOf": [
+    {"@type": "WebPage", "url": "https://allamaprabhuani.github.io/research/contributions/"},
+    {"@type": "WebPage", "url": "https://allamaprabhuani.github.io/research/benchmarks/"},
+    {"@id": "https://doi.org/10.1016/j.cma.2026.119547"}
+  ],
   "name": "PhAST",
   "alternateName": "Phase-field Autograd Solver in Torch",
   "description": "A PyTorch-native matrix-free differentiable solver for phase-field fracture and finite-element benchmarks.",
