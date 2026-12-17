@@ -12,6 +12,7 @@ social:
   name: Allamaprabhu Ani
   links:
     - https://github.com/allamaprabhuani
+    - https://www.researchgate.net/profile/Allamaprabhu-Ani-2
     - https://scholar.google.com/citations?user=dX3xKGsAAAAJ
     - https://orcid.org/0000-0003-1039-7622
     - https://www.linkedin.com/in/allamaprabhu-ani
@@ -53,6 +54,8 @@ defaults:
 
 exclude:
   - README.md
+  - assets/blog/IMG_4452.JPG
+  - assets/blog/IMG_4453.JPG
   - assets/README.md
   - notebooks/README.md
   - ISSUES.md

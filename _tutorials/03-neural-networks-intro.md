@@ -99,7 +99,7 @@ it fits the oscillation much more closely.
 
 ## Apply it — Wisconsin breast cancer
 
-Now the MLP machinery becomes a real medical classifier. 30 numerical
+Now we use the MLP for a classification exercise. 30 numerical
 features (radius, texture, perimeter, area, smoothness…) per patient,
 binary malignant / benign label. The architecture is the same
 2-hidden-layer template with dropout; the loss switches from MSE to
@@ -108,7 +108,7 @@ binary malignant / benign label. The architecture is the same
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/03/wisconsin-loss.png' | relative_url }}"
        alt="Train and val BCE loss curves across 400 epochs, both falling and staying close">
-  <figcaption>Train and val BCE both fall and stay close together — dropout is doing its regularisation job.</figcaption>
+  <figcaption>Training and validation losses both fall and stay close in this run. To test whether dropout helped, repeat the comparison with dropout switched off, keeping the split and other settings fixed.</figcaption>
 </figure>
 
 ## Why accuracy alone is dishonest

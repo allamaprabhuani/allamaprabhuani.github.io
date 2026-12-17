@@ -1,0 +1,32 @@
+---
+layout: default
+title: Research in computational fracture mechanics
+description: Allamaprabhu Ani studies how cracks grow, what fracture measurements reveal about materials, and how to test machine learning models for fracture.
+permalink: /research/
+image: /assets/blog/annotated-phase-field/fig1-sharp-vs-diffuse.png
+---
+<header class="blog-header">
+  <h1>Research</h1>
+  <p class="muted">I study how cracks grow and what we can learn about a material by observing it fracture.</p>
+</header>
+
+<section>
+  <h2>How does a crack find its path?</h2>
+  <p>As a crack grows, it changes how the surrounding material carries load. That redistribution of stress influences where the crack goes next. I use phase-field models to follow this process without prescribing the crack path.</p>
+  <figure class="tutorial-fig">
+    <img src="{{ page.image | relative_url }}" alt="A narrow red line represents a sharp crack on the left. A band of gradually varying damage represents the same crack on the right.">
+    <figcaption>The phase-field model spreads damage over a narrow band. A smaller length scale makes the band narrower, so the mesh must be fine enough to resolve it.</figcaption>
+  </figure>
+  <p>I develop <a href="{{ '/research/phast/' | relative_url }}">PhAST</a> to simulate fracture and study how changes in material properties affect the predicted response.</p>
+</section>
+
+<section>
+  <h2>What can we infer from a test?</h2>
+  <p>Two material models can produce similar force readings while predicting different crack paths. I am interested in when measuring displacement across the specimen can help distinguish between explanations that fit the same load curve.</p>
+</section>
+
+<section>
+  <h2>When does a learned model generalise?</h2>
+  <p>A predictor can look accurate on a specimen where the crack runs straight. A more revealing test is whether it predicts a change in direction when the material layout changes. Our <a href="{{ '/publications/fracture-review/' | relative_url }}">review of machine learning in fracture and damage mechanics</a> examines how researchers evaluate these models.</p>
+  <p><a href="{{ '/publications/' | relative_url }}">All publications</a> &middot; <a href="{{ '/software/' | relative_url }}">Research software</a></p>
+</section>

@@ -12,35 +12,25 @@ Our docs say things like *"go to this URL, click this button, open this settings
 
 This fundamentally changes what we are building. We are entering the era of what Andrej Karpathy calls *Software 3.0*. If Software 1.0 was humans writing explicit code, and Software 2.0 was neural networks learning into weights, Software 3.0 is humans programming LLMs through prompts, context, tools, and instructions. The context window itself is the new program.
 
-### The Agentic Inflection Point
+### What I want an agent to check
 
-Recently, we've crossed a major threshold. The default workflow has shifted. The unit of programming is no longer typing lines of code; it is delegating "macro actions" to agents:
-- *"Implement this feature."*
-- *"Refactor this subsystem."*
-- *"Write tests, run them, and fix failures."*
+Take a task from my corner of computational mechanics: “Make this fracture simulation faster.”
 
-The programmer is increasingly not just a code writer, but an orchestrator of agents. But to orchestrate effectively, the underlying products and repositories must support them. This means products desperately need **agent-native surfaces**.
+Suppose the agent comes back with a shorter run time. My first question is whether we're still solving the same problem. Did we use the same mesh, load steps and solver tolerances? Did the reaction force change? Did the crack take a different path?
 
-### Sensors and Actuators
+For a [PhAST](/research/phast/) benchmark, I'd give the agent a much smaller first job: run the reference case and the proposed change on the same hardware, then put the two force–displacement curves side by side. If the curves agree but the crack goes round the other side of a hole, I still want to know.
 
-I think about this in terms of sensors and actuators. A sensor turns some state of the world into digital information. An actuator lets an agent change something. The future stack is agents using sensors and actuators on behalf of people and organizations.
+### Sensors and actuators
 
-To support this stack, our repositories and tools need to provide:
-- **Markdown docs (`llms.txt`)**: AI-readable documentation that provides pure context without the UI bloat.
-- **CLIs and APIs**: Headless setup flows and predictable endpoints.
-- **MCP Servers**: Direct pipes for LLMs to safely read your data and use your tools.
-- **Structured Logs and Machine-readable schemas**: Parsable JSON telemetry instead of messy `stdout` text.
-- **Copy-pasteable agent instructions**: Configuration files like `.cursorrules` that define exactly how an agent should interact with your codebase.
-- **Safe permissioning & Auditable actions**: Because an agent acting on your behalf needs guardrails and a paper trail.
+I find it useful to borrow two words from engineering. A *sensor* tells you what's happening. An *actuator* lets you change something. In this example, the command that launches the solver is an actuator. The recorded forces, crack paths and timings are the sensors.
 
-### Verifiability vs. Specification
+That distinction changes what I'd put in a repository:
 
-Traditional software automates what you can *specify*. LLMs automate what you can *verify*. If a task has an automatic reward or success signal—like tests passing, a build succeeding, or a structured log output matching a schema—an agent can autonomously iterate and correct itself.
+- A command that reproduces the reference run, with the inputs written down.
+- Results in a format a script can compare, with units and solver settings attached.
+- A check that reports where the runs disagree, not just whether both finished.
+- A separate place for trial runs so the agent can't overwrite the reference it is supposed to match.
 
-If your repository only outputs human-readable terminal text or relies on GUI clicks, you break the agent's verification loop. But if your software emits structured telemetry, the agent can close the loop entirely on its own. It's why coding agents feel dramatically better than ordinary chatbots: they have an environment to verify their work against.
+### What a passing test buys me
 
-### The Software That Disappears
-
-As multimodal models improve, a lot of traditional "glue" software—the UI scaffolding, the brittle shell scripts full of conditionals—will disappear. The neural network will directly transform input media into output media.
-
-What remains are the core primitives: the raw capabilities, the verifiable environments, and the structured context. We need to stop building purely for the human eye and start building agent-native infrastructure.
+A green tick next to “the solver ran” answers a different question from “the crack followed the same path”. I can delegate the comparison once I've decided what to measure and how much disagreement matters. Deciding whether that's a good test of the mechanics is still my job.

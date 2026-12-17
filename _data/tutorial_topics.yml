@@ -1,6 +1,6 @@
 - slug: pytorch
-  title: PyTorch Tutorials for Scientific Machine Learning
-  description: Runnable PyTorch tutorials by Allamaprabhu Ani covering training loops, neural networks, CNNs, autograd, and PINNs with notebooks and Colab links.
+  title: PyTorch Tutorials
+  description: Write a training loop, build a classifier and inspect convolutional filters. In the final notebook, use autograd to evaluate a differential equation.
   permalink: /tutorials/pytorch/
   tutorials:
     - 01-ml-training-basics
@@ -10,7 +10,7 @@
 
 - slug: ml-fundamentals
   title: Machine Learning Fundamentals Tutorials
-  description: Free machine learning fundamentals tutorials covering loss functions, gradients, overfitting, scikit-learn regression, classifiers, and visual model diagnostics.
+  description: Start with a loss curve, then judge a regression fit, read a confusion matrix and compare two image classifiers on the same dataset.
   permalink: /tutorials/ml-fundamentals/
   tutorials:
     - 01-ml-training-basics
@@ -20,7 +20,7 @@
 
 - slug: scientific-ml
   title: Scientific Machine Learning Tutorials
-  description: Scientific machine learning tutorials connecting PyTorch autograd, differentiable models, neural operators, and physics-informed neural networks.
+  description: Follow gradients from a simple curve fit to a damped oscillator. Compare three ways to train the same network, then explore how the question changes when the physical coefficients are unknown.
   permalink: /tutorials/scientific-ml/
   tutorials:
     - 01-ml-training-basics

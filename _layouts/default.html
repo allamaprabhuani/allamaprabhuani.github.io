@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<title>{% if page.landing %}{{ page.title | escape }}{% elsif page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 {% assign robots_directive = page.robots | default: 'index,follow,max-image-preview:large' %}
 <meta name="robots" content="{{ robots_directive }}">
 <meta name="googlebot" content="{{ robots_directive }}">
@@ -92,7 +92,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="/style.css?v=20260828-5">
+<link rel="stylesheet" href="/style.css?v=20261217">
 <script>
 window.MathJax = {
   tex: {
@@ -187,8 +187,8 @@ window.MathJax = {
     </a>
     <div class="nav-cluster">
       <ul>
-        <li><a href="/#shipped">work</a></li>
-        <li><a href="/#papers">papers</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/publications/">Papers</a></li>
         <li><a href="/narrative-cv/">cv</a></li>
         <li><a href="/tutorials/">tutorials</a></li>
         <li><a href="/teaching/">teaching</a></li>
@@ -236,6 +236,8 @@ window.MathJax = {
       <div class="footer-col">
         <h3>Research</h3>
         <ul class="links">
+          <li><a href="/research/">Research</a> · <a href="/software/">Software</a></li>
+          <li><a href="/publications/">Publications</a> · <a href="/talks/">Talks</a></li>
           <li><a href="https://scholar.google.com/citations?user=dX3xKGsAAAAJ">Google Scholar</a></li>
           <li><a href="https://orcid.org/0000-0003-1039-7622">ORCID 0000-0003-1039-7622</a></li>
           <li><a href="/assets/cv-academic.pdf">Academic CV (PDF)</a></li>
@@ -251,15 +253,19 @@ window.MathJax = {
         </ul>
       </div>
     </div>
-    <p class="footer-note">Made in London with HTML and Jekyll. No advertising. View counters are provided by hits.sh and are approximate.</p>
-    <p class="view-counters" id="view-counters" hidden>
-      <img id="site-view-count" alt="Approximate site views">
-      <img id="page-view-count" alt="Approximate views of this page">
-    </p>
+    <p class="footer-note">Made in London with HTML and Jekyll. No advertising.</p>
+    {% unless robots_directive contains 'noindex' %}
+    <details id="analytics-info">
+      <summary>Privacy and analytics</summary>
+      <p>I use <a href="https://www.goatcounter.com/help/what-is-collected">GoatCounter</a> to see which pages and research links people use. It receives the page path, referring site or link category and standard network information such as your IP address and browser. No analytics cookies, recordings, query strings or visitor profiles. I request counts without session tracking.</p>
+      <p>Global Privacy Control and Do Not Track are respected. Opting out stores only that preference in this browser for analytics.</p>
+      <label><input type="checkbox" id="skip-analytics"> Don’t count my visits or clicks</label>
+    </details>
+    {% endunless %}
   </div>
 </footer>
 
-<script src="/site.js" defer></script>
+<script src="/site.js?v=20261217" defer></script>
 <script src="/assets/search.js?v=20260828-2" defer></script>
 </body>
 </html>

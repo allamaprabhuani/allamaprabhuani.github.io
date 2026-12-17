@@ -1,0 +1,29 @@
+---
+layout: default
+title: PhAST and differentiable fracture simulation
+description: How PhAST uses matrix-free finite elements and PyTorch to simulate fracture and estimate material properties from observations.
+permalink: /research/phast/
+image: /assets/blog/annotated-phase-field/fig5-gc-recovery.png
+---
+<header class="blog-header">
+  <h1>PhAST</h1>
+  <p class="muted">I lead development of PhAST, an open-source finite element solver for phase-field fracture in PyTorch.</p>
+  <p><a href="https://cems-lab.github.io/PhAST/">Documentation</a> &middot; <a href="https://github.com/CEMS-Lab/PhAST">Source code</a> &middot; <a href="{{ '/publications/phast/' | relative_url }}">PhAST paper</a></p>
+</header>
+
+<section>
+  <h2>From material properties to a load curve</h2>
+  <p>Given a specimen, its material properties and an applied displacement, the solver computes how the specimen deforms and where damage develops. The reaction force at each loading step gives a point on the load curve.</p>
+  <p>PhAST uses a matrix-free formulation. It computes the action of the finite element operator from element contributions without storing a global stiffness matrix.</p>
+</section>
+
+<section>
+  <h2>Working backwards from observations</h2>
+  <p>Suppose the fracture energy <i>G</i><sub>c</sub> is unknown. Start with a trial value and compare the simulated load curve with a target curve. Differentiating the mismatch with respect to <i>G</i><sub>c</sub> tells an optimiser which way to adjust the estimate.</p>
+  <figure class="tutorial-fig">
+    <img src="{{ page.image | relative_url }}" alt="The estimate of fracture energy approaches a known reference value over successive optimisation steps.">
+    <figcaption>Illustrative recovery of fracture energy from a synthetic load curve. Recovering a known value in this example does not establish that a measured curve uniquely determines the fracture energy.</figcaption>
+  </figure>
+  <p>The <a href="{{ '/publications/phast/' | relative_url }}">published study</a> describes the formulation, dynamic and quasi-static benchmarks, and gradient-based inverse analysis.</p>
+  <p><a href="{{ '/research/' | relative_url }}">Research overview</a> &middot; <a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+</section>

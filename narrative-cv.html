@@ -5,6 +5,20 @@ description: Narrative CV of Allamaprabhu Ani, a PhD candidate in computational 
 permalink: /narrative-cv/
 ---
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://allamaprabhuani.github.io/#person",
+  "name": "Allamaprabhu Ani",
+  "award": [
+    "City St George's, University of London Travelling Fellowship Award 2026",
+    "School of Science and Technology Dean's Award for Outstanding Teaching Support (2026)",
+    "Best Student Award, National Institute of Technology Silchar"
+  ]
+}
+</script>
+
 <header class="blog-header narrative-cv-header">
   <p class="footer-kicker">curriculum vitae</p>
   <h1>Narrative CV</h1>
@@ -22,11 +36,12 @@ permalink: /narrative-cv/
   <section>
     <h2>Research Direction</h2>
     <p>I am a PhD candidate in computational mechanics and scientific machine learning, working at the point where numerical methods, high-performance computing, and learning-based models can inform one another. My research focuses on phase-field fracture, differentiable simulation, inverse problems, and the use of machine learning in mechanics. I am registered at City St George's, University of London, where I also contribute as a Graduate Teaching Assistant.</p>
-    <p>My aim is to make high-fidelity mechanics more useful in practice: faster to run, easier to inspect, and able to work directly with gradients and data. That direction connects fundamental fracture mechanics with engineering software, aerospace structures, and AI for science.</p>
+    <p>Two questions guide my <a href="/research/">research</a>. What can measurements tell us about the material properties that govern fracture? When can a solver use a learned prediction without compromising the mechanics?</p>
   </section>
 
   <section>
     <h2>Research and Software</h2>
+    <p>The <a href="/research/phast/">PhAST project overview</a> connects the numerical methods to the <a href="/software/">software</a> and <a href="/publications/">publications</a>.</p>
     <p>I lead development and maintenance of <a href="https://cems-lab.github.io/PhAST/">PhAST</a>, an open, PyTorch-native, GPU-accelerated differentiable solver for phase-field fracture. The work brings explicit dynamics, staggered damage solves, and autograd-compatible inverse analysis into one research codebase. The associated <a href="https://doi.org/10.1016/j.cma.2026.119547">journal article</a>, co-authored with Jean-François Molinari, Ghatu Subhash, and Sathiskumar Anusuya Ponnusami, presents the formulation, benchmarks, and inverse-analysis examples.</p>
     <p>I am lead author of <a href="https://doi.org/10.1016/j.engfracmech.2025.111778">Machine learning for computational fracture and damage mechanics: status and perspectives</a>, published in <em>Engineering Fracture Mechanics</em> with collaborators at EPFL, the University of Florida, and City St George's. The review maps how machine learning is being used across fracture and damage mechanics, while distinguishing credible opportunities from open questions in validation, data, and physical consistency.</p>
   </section>
@@ -39,14 +54,15 @@ permalink: /narrative-cv/
 
   <section>
     <h2>Teaching and Communication</h2>
-    <p>I contribute to engineering teaching at City, including mechanics, materials, manufacturing, wind-turbine structural design, and Siemens NX CAD activities. I also created and maintain open tutorials in PyTorch, neural networks, convolutional neural networks, physics-informed neural networks, and related fundamentals while assisting Dr Sathiskumar Anusuya Ponnusami's teaching at Queen Mary University of London, making the material useful to a wider audience.</p>
+    <p>At City St George's, I support <a href="/teaching/#university-teaching">engineering students</a> with mechanics, materials, manufacturing, wind turbine tower design and Siemens NX CAD. While assisting Dr Sathiskumar Anusuya Ponnusami at Queen Mary University of London, I created a series of <a href="/tutorials/">open tutorials</a> on machine learning and PyTorch. I continue to maintain them.</p>
     <p>My teaching support was recognised with the 2026 School of Science and Technology Dean's Award for Outstanding Teaching Support. I value clear exposition as part of technical work: an implementation or model is more useful when someone else can understand, reproduce, and question it.</p>
   </section>
 
   <section>
     <h2>Education and Recognition</h2>
     <p>I hold an MTech in Design and Manufacturing from the National Institute of Technology Silchar, where I graduated with a CGPA of 9.88/10 and received the Best Student Award. I previously completed a B.E. in Mechanical Engineering at GM Institute of Technology, Visvesvaraya Technological University.</p>
-    <p>My doctoral research was supported by a fully funded City studentship from 2023 to June 2026. I received the 2026 Yeoman and Travelling Scholarship from the Worshipful Company of Tin Plate Workers alias Wire Workers to support conference travel and dissemination. I am also a member of the Royal Aeronautical Society and an Associate Fellow of the Higher Education Academy.</p>
+    <p>A fully funded City studentship supported my doctoral research from 2023 to June 2026. The <a href="{% post_url 2026-12-10-an-evening-at-drapers-hall-as-a-yeoman %}">City St George's, University of London Travelling Fellowship Award 2026</a> from the Worshipful Company of Tin Plate Workers alias Wire Workers supported my <a href="/talks/#wccm-2026">WCCM-ECCOMAS presentation in Munich</a>.</p>
+    <p>I am a Yeoman of the Company, a member of the Royal Aeronautical Society and an Associate Fellow of the Higher Education Academy.</p>
   </section>
 
   <section>

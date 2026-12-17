@@ -9,8 +9,7 @@ tags: [phase-field, fracture, pytorch, differentiable-simulation, arxiv]
 **Publication update:** The PhAST paper was subsequently published in
 [*Computer Methods in Applied Mechanics and Engineering*](https://doi.org/10.1016/j.cma.2026.119547).
 
-The preprint for the matrix-free differentiable phase-field fracture solver is
-now online:
+The original preprint is still available on arXiv:
 
 **A matrix-free, differentiable PyTorch solver for phase-field fracture:
 Formulation, benchmarks, and inverse analysis**  
@@ -22,6 +21,7 @@ The paper presents a PyTorch-native phase-field fracture implementation with
 matrix-free explicit dynamics, implicit damage solves, dynamic and quasi-static
 benchmarks, and gradient-based inverse recovery of fracture energy.
 
-The public project documentation is available at
-[cems-lab.github.io/PhAST](https://cems-lab.github.io/PhAST/), with source code
-on [GitHub](https://github.com/CEMS-Lab/PhAST).
+For a short introduction, see [my PhAST research page](/research/phast/). For
+the citation, see [publications](/publications/). To run the solver, start with
+the [documentation](https://cems-lab.github.io/PhAST/) and
+[source code](https://github.com/CEMS-Lab/PhAST).

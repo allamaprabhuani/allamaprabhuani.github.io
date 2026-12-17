@@ -1,0 +1,36 @@
+---
+layout: default
+title: Research and teaching software
+description: Documentation, source code and examples for PhAST, a PyTorch fracture solver, and a MATLAB Live Script for geometric transformations by Allamaprabhu Ani.
+permalink: /software/
+image: /assets/blog/annotated-phase-field/fig1-sharp-vs-diffuse.png
+---
+<header class="blog-header">
+  <h1>Software</h1>
+  <p class="muted">I develop software for fracture research and write interactive examples for teaching mechanics and computation.</p>
+</header>
+
+<section>
+  <h2>PhAST</h2>
+  <p>PhAST is an open-source, GPU-accelerated finite element solver for phase-field fracture. It uses PyTorch to compute both the mechanical response and gradients for inverse problems.</p>
+  <ul class="stack">
+    <li>
+      <b><a href="https://cems-lab.github.io/PhAST/">PhAST documentation</a></b>
+      <span class="brag-aside">Start here to set up the solver and explore examples.</span>
+    </li>
+    <li>
+      <b><a href="https://github.com/CEMS-Lab/PhAST">Source on GitHub</a></b>
+      <span class="brag-aside">Inspect the implementation or <a href="https://github.com/CEMS-Lab/PhAST/issues">report an issue</a>.</span>
+    </li>
+    <li>
+      <b><a href="{{ '/research/phast/' | relative_url }}">How PhAST works</a></b>
+      <span class="brag-aside">Follow a fracture energy estimation example, or see the <a href="{{ '/publications/phast/' | relative_url }}">paper and citation</a> for the benchmark studies.</span>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>Geometric Transformations</h2>
+  <p>I wrote this MATLAB Live Script to teach classmates how affine transformations act on points in two and three dimensions.</p>
+  <p><a href="https://github.com/allamaprabhuani/geometric-transformations">View the MATLAB project</a> &middot; <a href="{{ '/teaching/' | relative_url }}">More teaching materials</a></p>
+</section>

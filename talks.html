@@ -1,13 +1,30 @@
 ---
 layout: default
 title: Talks and Posters
-description: A gallery of conference talks, presentations, and academic posters by Allamaprabhu Ani.
+description: Allamaprabhu Ani's WCCM-ECCOMAS 2026 presentation on checking neural predictions against the mechanics of phase-field fracture.
 permalink: /talks/
 ---
 <header class="blog-header">
   <h1>Talks &amp; Posters</h1>
-  <p class="muted">Conferences, lectures, and academic presentations.</p>
+  <p class="muted">Conference presentations from my <a href="/research/">research in computational mechanics and machine learning</a>.</p>
 </header>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "@id": "https://allamaprabhuani.github.io/talks/#wccm-2026",
+  "name": "Solver-Audited Neural Proposals for Phase-Field Fracture",
+  "startDate": "2026-07-21",
+  "location": {"@type": "City", "name": "Munich"},
+  "superEvent": {"@type": "Event", "name": "WCCM-ECCOMAS 2026"},
+  "performer": {
+    "@type": "Person",
+    "@id": "https://allamaprabhuani.github.io/#person",
+    "name": "Allamaprabhu Ani"
+  }
+}
+</script>
 
 <style>
 .gallery-grid {
@@ -94,17 +111,19 @@ permalink: /talks/
 
 <div class="gallery-grid">
 
-  <article class="gallery-item">
+  <article class="gallery-item" id="wccm-2026">
     <div class="gallery-img-container">
       <img src="/assets/talks/wccm-eccomas-2026.png" alt="Title slide for Allamaprabhu Ani's WCCM-ECCOMAS 2026 presentation" width="882" height="497" loading="lazy">
     </div>
     <div class="gallery-content">
-      <span class="gallery-date">21 July 2026</span>
-      <h3 class="gallery-title">A Hybrid Neural Operator Framework for Accelerating Phase-Field Fracture Simulations</h3>
+      <time class="gallery-date" datetime="2026-07-21">21 July 2026</time>
+      <h2 class="gallery-title">Solver-Audited Neural Proposals for Phase-Field Fracture</h2>
       <div class="gallery-venue">WCCM-ECCOMAS 2026, Munich &middot; MS220A</div>
-      <p class="gallery-summary">Accepted abstract title. The delivered presentation focused on a solver-audited route: learned damage proposals are checked and corrected by the mechanics solver, with exact fallback retained when needed.</p>
+      <p class="gallery-summary">When can a fracture solver accept a neural network's prediction of damage? I presented a method that checks each proposed update against the mechanics and returns to the original solver if the proposal fails.</p>
+      <p class="gallery-summary">Accepted abstract: <em>A Hybrid Neural Operator Framework for Accelerating Phase-Field Fracture Simulations</em>.</p>
       <div class="gallery-links">
-        <a href="/blog/2026/07/28/wccm-eccomas-2026/" class="gallery-link">Conference note</a>
+        <a href="{% post_url 2026-07-28-wccm-eccomas-2026 %}" class="gallery-link">Conference note</a>
+        <a href="/research/phast/" class="gallery-link">PhAST research</a>
         <a href="https://cems-lab.github.io/PhAST/" class="gallery-link">PhAST documentation</a>
       </div>
     </div>

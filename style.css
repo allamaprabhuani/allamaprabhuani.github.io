@@ -2,7 +2,7 @@
   --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
   --font-serif: 'Iowan Old Style BT', 'Iowan Old Style', 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
   --font-body: var(--font-serif);
-  --font-kannada: 'Noto Sans Kannada', var(--font-mono);
+  --font-kannada: 'Noto Sans Kannada', sans-serif;
 }
 
 :root {
@@ -343,9 +343,7 @@ html[data-theme="dark"] .nav-mark {
 .topnav ul {
   display: flex; gap: 18px;
   list-style: none; padding: 0; margin: 0;
-  font-size: 0.84rem;
-  font-family: var(--font-mono);
-  text-transform: lowercase;
+  font: 500 0.94rem/1.5 system-ui, sans-serif;
 }
 .topnav ul a { color: var(--muted); border-bottom: none; }
 .topnav ul a:hover { color: var(--ink); border-bottom: none; }
@@ -371,7 +369,7 @@ html[data-theme="dark"] .nav-mark {
 html[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
 html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
-@media (max-width: 840px) {
+@media (max-width: 940px) {
   .nav-inner {
     padding: 8px 12px 6px;
     display: grid;
@@ -387,7 +385,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
     grid-row: 2;
     width: 100%;
     gap: 0 16px;
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     flex-wrap: wrap;
     justify-content: center;
     overflow: visible;
@@ -405,8 +403,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .topnav ul {
     display: grid;
     grid-template-columns: repeat(4, max-content);
-    gap: 0 13px;
-    font-size: 0.75rem;
+    gap: 0 12px;
+    font-size: 0.875rem;
   }
 }
 
@@ -418,6 +416,7 @@ main {
   z-index: 1;
 }
 main > section[id] { scroll-margin-top: 72px; }
+main a[href^="https://doi.org/"], .blog-header h1 { overflow-wrap: anywhere; }
 
 a {
   color: var(--link);
@@ -950,21 +949,14 @@ ul.mottos li:hover { border-left-color: var(--accent); padding-left: 22px; }
   margin: 18px 0 0;
   letter-spacing: 0.02em;
 }
-.view-counters:not([hidden]) {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 12px 0 0;
-}
-.view-counters img {
-  display: block;
-  height: 16px;
-  width: auto;
-  max-width: 100%;
-  filter: grayscale(1);
-  opacity: 0.68;
+#analytics-info { margin-top: 12px; font: 0.9rem/1.55 system-ui, sans-serif; }
+#analytics-info summary, #analytics-info label { cursor: pointer; }
+#analytics-info p { max-width: 68ch; }
+main > .cell { min-width: 0; max-width: 100%; overflow-x: auto; }
+main > .cell img { max-width: 100%; height: auto; }
+.research-links { font: 500 0.95rem/1.8 system-ui, sans-serif; margin: 10px 0 0; }
+@media (max-width: 360px) {
+  .topnav ul { display: flex; flex-wrap: wrap; }
 }
 .site-footer ul.links {
   list-style: none;

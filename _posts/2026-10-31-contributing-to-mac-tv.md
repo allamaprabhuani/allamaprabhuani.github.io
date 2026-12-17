@@ -15,7 +15,9 @@ Then I came across [Mac TV](https://github.com/Arunprakaash/mac-tv) on Reddit. A
   <figcaption>Mac TV's app grid. Screenshot from the Mac TV project.</figcaption>
 </figure>
 
-That turned into a lovely weekend project. I got to work on making it easier to find favourite content, pair a phone as a remote, browse and play local videos, and use a browser from the TV setup. There are still things to improve, of course, but that is part of the fun.
+That turned into a lovely weekend project. I worked on [favourites, pairing a phone as a remote and playing local videos](https://github.com/Arunprakaash/mac-tv/pull/7), then added [the option to play websites in Brave and control them from an iPhone](https://github.com/Arunprakaash/mac-tv/pull/8).
+
+One detail I particularly care about when I'm on the sofa is whether I have to get up again. [Getting the Mac to wake the screen and respond reliably to the phone](https://github.com/Arunprakaash/mac-tv/pull/9) was part of that, too.
 
 <figure>
   <img src="/assets/blog/mac-tv/remote.jpg" alt="Mac TV phone remote with navigation, playback and volume controls" loading="lazy" style="display:block;width:min(100%,300px);height:auto;margin:auto;border-radius:6px">

@@ -186,14 +186,45 @@
     syncNeuralNet();
     new MutationObserver(syncNeuralNet).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bg'] });
 
-    var viewCounters = document.getElementById('view-counters');
-    var siteViewCount = document.getElementById('site-view-count');
-    var pageViewCount = document.getElementById('page-view-count');
-    if (viewCounters && siteViewCount && pageViewCount && location.hostname === 'allamaprabhuani.github.io') {
-      siteViewCount.src = 'https://hits.sh/allamaprabhuani.github.io.svg?label=site%20views&color=2b6b85';
-      pageViewCount.src = 'https://hits.sh/allamaprabhuani.github.io/pages/' +
-        encodeURIComponent(location.pathname).replace(/%/g, '_') + '.svg?label=page%20views&color=2b6b85';
-      viewCounters.hidden = false;
+    const optOut = document.getElementById('skip-analytics');
+    if (optOut) {
+      const privacySignal = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
+      optOut.disabled = !!privacySignal;
+      try { optOut.checked = privacySignal || localStorage.getItem('skipgc') === 't'; }
+      catch { optOut.checked = true; }
+      optOut.addEventListener('change', () => {
+        try {
+          if (optOut.checked) localStorage.setItem('skipgc', 't');
+          else localStorage.removeItem('skipgc');
+        } catch { optOut.checked = true; }
+      });
+
+      // Count only public routes and fixed event names, never arbitrary destination URLs.
+      function count(eventName) {
+        if (optOut.checked || privacySignal || window.top !== window || navigator.webdriver ||
+            location.hostname !== 'allamaprabhuani.github.io' || document.prerendering) return;
+        const params = new URLSearchParams({p: eventName || location.pathname, ns: 'true'});
+        if (eventName) params.set('e', 'true');
+        else if (document.referrer) {
+          const from = new URL(document.referrer);
+          if (from.hostname !== location.hostname) params.set('r', from.origin);
+        }
+        fetch('https://allamaprabhuani.goatcounter.com/count?' + params, {
+          mode: 'no-cors', credentials: 'omit', cache: 'no-store',
+          referrerPolicy: 'no-referrer', keepalive: true
+        }).catch(() => {});
+      }
+      if (document.prerendering) document.addEventListener('prerenderingchange', () => count(), {once:true});
+      else count();
+      document.addEventListener('click', function(e) {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.hostname === location.hostname && ['/assets/cv-academic.pdf','/assets/resume-master.pdf'].includes(link.pathname))
+          count(link.pathname.includes('academic') ? 'Academic CV click' : 'Industry CV click');
+        else if (link.hostname === 'doi.org') count('Paper DOI click');
+        else if (link.hostname === 'github.com') count('GitHub click');
+        else if (link.hostname === 'cems-lab.github.io') count('PhAST documentation click');
+      });
     }
 
     var tocLinks = document.querySelectorAll('.toc a');

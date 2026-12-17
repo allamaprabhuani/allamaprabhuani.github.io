@@ -1,7 +1,7 @@
 ---
 title: "Machine Learning Training from Scratch: Loss, Gradients, and Overfitting"
 subtitle: "Hand-derive the gradient, write the training loop in NumPy, then again in PyTorch. Watch a deliberately oversized model overfit, then fix it three ways."
-description: "Learn machine learning training from scratch: derive MSE gradients, write NumPy and PyTorch training loops, read loss curves, and fix overfitting."
+description: "Derive the mean squared error gradient, train a model in NumPy and PyTorch, and use validation curves to spot overfitting."
 image:
   path: /assets/tutorials/01/hero-fit.png
   width: 892
@@ -224,10 +224,10 @@ slope. Gradient descent's job is to slide down it.
 
 ## Reading a loss curve
 
-If you take only one thing from this tutorial, take this: **a loss
-curve with only the train line is a lie**. Train loss falling means
-the optimiser is doing its job. Val loss is the only readout that
-tells you whether the model is *learning* or just *memorising*.
+Training loss tells you how well the model fits the examples it sees.
+Validation loss measures error on examples held out of training.
+If training loss keeps falling while validation loss rises, which
+checkpoint would you keep?
 
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/01/loss-overfit.png' | relative_url }}"
@@ -240,7 +240,7 @@ tells you whether the model is *learning* or just *memorising*.
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/01/loss-regularisation.png' | relative_url }}"
        alt="Validation loss with no regularisation, L2 weight decay, and dropout">
-  <figcaption>Three regularisers on the same model and data. L2 wins on this problem; dropout under-trains slightly at this rate; no-reg overfits.</figcaption>
+  <figcaption>In this run, L2 weight decay gives the lowest validation error. Compare it with dropout and the unregularised baseline at the same epoch.</figcaption>
 </figure>
 
 ## Watch the model find the function

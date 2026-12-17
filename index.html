@@ -2,7 +2,8 @@
 layout: default
 landing: true
 image: /assets/og/home.png
-description: Allamaprabhu Ani is a doctoral researcher in computational mechanics, phase-field fracture, and scientific machine learning at City St George's, University of London.
+title: Allamaprabhu Ani | Computational Mechanics and Scientific Machine Learning
+description: Allamaprabhu Ani develops PhAST, an open-source differentiable finite element solver for phase-field fracture, at City St George's, University of London.
 ---
 
 <script type="application/ld+json">
@@ -14,7 +15,7 @@ description: Allamaprabhu Ani is a doctoral researcher in computational mechanic
   "@type": "Person",
   "@id": "https://allamaprabhuani.github.io/#person",
   "name": "Allamaprabhu Ani",
-  "alternateName": ["Allamaprabhu S Ani", "A. S. Ani", "ಅಲ್ಲಮಪ್ರಭು ಅಣಿ"],
+  "alternateName": ["Allamaprabhu Somashekhar Ani", "Allamaprabhu S Ani", "A. S. Ani", "ಅಲ್ಲಮಪ್ರಭು ಅಣಿ"],
   "url": "https://allamaprabhuani.github.io/",
   "image": "https://allamaprabhuani.github.io/assets/me.jpg",
   "email": "allamaprabhuani@gmail.com",
@@ -26,30 +27,12 @@ description: Allamaprabhu Ani is a doctoral researcher in computational mechanic
       "url": "https://www.city.ac.uk/"
     }
   ],
-  "knowsAbout": ["Computational Mechanics", "Phase-Field Fracture", "Deep Learning", "PyTorch", "Bruhn structural analysis", "GD&T", "Composite materials", "Neural Operators", "Physics-Informed Neural Networks", "Fracture Mechanics"],
+  "knowsAbout": ["Computational mechanics", "Scientific machine learning", "Phase-field fracture", "Finite element analysis", "Differentiable simulation", "Inverse problems", "Composite materials", "PyTorch"],
   "worksFor": {
     "@type": "CollegeOrUniversity",
     "name": "City St George's, University of London",
     "url": "https://www.city.ac.uk/"
   },
-  "mentor": {
-    "@type": "Person",
-    "name": "Sathiskumar Anusuya Ponnusami",
-    "alternateName": ["Sathiskumar Ponnusami", "S. A. Ponnusami", "Dr Sathiskumar"],
-    "jobTitle": "Senior Lecturer",
-    "url": "https://www.saponnusami.com/",
-    "affiliation": [
-      {"@type": "CollegeOrUniversity", "name": "Queen Mary University of London"}
-    ]
-  },
-  "colleague": [
-    {
-      "@type": "Person",
-      "name": "Jean-François Molinari",
-      "url": "https://www.epfl.ch/labs/lsms/",
-      "affiliation": {"@type": "CollegeOrUniversity", "name": "EPFL"}
-    }
-  ],
   "alumniOf": [
     {"@type": "CollegeOrUniversity", "name": "National Institute of Technology Silchar"},
     {"@type": "CollegeOrUniversity", "name": "Visvesvaraya Technological University"}
@@ -173,7 +156,7 @@ description: Allamaprabhu Ani is a doctoral researcher in computational mechanic
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 60px;
+  padding-top: 36px;
 }
 .hero-row {
   display: flex;
@@ -262,7 +245,10 @@ description: Allamaprabhu Ani is a doctoral researcher in computational mechanic
   .hero-text .kannada { margin-bottom: 12px; }
   .hero .tag { font-size: 1rem; }
   .availability-note { margin: 22px auto 18px; padding-left: 14px; }
-  .social-links { margin-top: 12px; }
+  .social-links { margin-top: 12px; gap: 8px; }
+}
+@media (max-width: 405px) {
+  .social-links { display: grid; grid-template-columns: repeat(4, 44px); }
   .about-text { font-size: 1rem; }
   #main-content h2 { font-size: 1.75rem; }
   #main-content section { margin-top: 50px; margin-bottom: 50px; }
@@ -281,14 +267,14 @@ description: Allamaprabhu Ani is a doctoral researcher in computational mechanic
     <div class="hero-text">
       <h1>Allamaprabhu Ani</h1>
       <p class="kannada" lang="kn" aria-label="Allamaprabhu Ani in Kannada">ಅಲ್ಲಮಪ್ರಭು ಅಣಿ</p>
-      <p class="tag">I’m a doctoral researcher in computational mechanics and scientific machine learning at <a href="https://www.citystgeorges.ac.uk/about/people/research-students/allamaprabhu-ani">City St George’s, University of London</a>. I develop <a href="https://cems-lab.github.io/PhAST/">PhAST</a>, an open-source finite element solver for modelling fracture.</p>
+      <p class="tag">I study how cracks grow and what they reveal about a material. I’m a doctoral researcher in computational mechanics and scientific machine learning at <a href="https://www.citystgeorges.ac.uk/about/people/research-students/allamaprabhu-ani">City St George’s, University of London</a>.</p>
     </div>
   </div>
 
-  <aside class="availability-note" aria-label="Research collaborations">
-    <p class="availability-label">Research collaborations</p>
-    <p class="availability-copy">I’m interested in collaborations on differentiable simulation, fracture mechanics and scientific machine learning.</p>
-  </aside>
+  <div class="availability-note">
+    <p class="availability-copy">I lead development of <a href="/research/phast/">PhAST</a>, an open-source, differentiable finite element solver for phase-field fracture. We use it to simulate cracking and infer material properties from observations.</p>
+    <p class="research-links"><a href="/publications/phast/">Read the paper</a> · <a href="https://cems-lab.github.io/PhAST/">Documentation</a> · <a href="/software/">Software</a></p>
+  </div>
 
   <div class="social-links" role="list" aria-label="Social and contact links">
     <a href="mailto:allamaprabhuani@gmail.com" aria-label="Email" class="social-link" role="listitem">
@@ -320,7 +306,7 @@ description: Allamaprabhu Ani is a doctoral researcher in computational mechanic
 <section id="about">
   <h2>About Me</h2>
   <div class="about-text">
-    <p>I develop matrix-free, differentiable solvers for PDEs at the intersection of scientific computing and machine learning. I am completing my thesis while continuing the validation and development of <a href="https://cems-lab.github.io/PhAST/">PhAST</a>.</p>
+    <p>My full name is Allamaprabhu Somashekhar Ani. I publish as Allamaprabhu Ani. My <a href="/research/">research</a> connects numerical methods for fracture with inverse problems. I welcome collaborations on differentiable simulation, composite materials and scientific machine learning.</p>
     <p>I created and maintain an <a href="/tutorials/">open tutorial series</a> covering PyTorch, neural networks, convolutional neural networks, and <strong>Physics-Informed Neural Networks (PINNs)</strong>. The tutorials were developed to assist Dr Sathiskumar Anusuya Ponnusami's teaching at Queen Mary University of London and are maintained here for wider use.</p>
     <p>Before my PhD, I completed an MTech at the National Institute of Technology Silchar and founded <b>Aeroknacks</b>, where I built aerospace structural-analysis automation tools based on established hand-calculation references, including Bruhn, Niu, Boeing Design Manuals, and ESDU data.</p>
     <p>In 2025, I worked with <a href="https://www.epfl.ch/labs/lsms/">EPFL's Computational Solid Mechanics lab</a> and Prof. Jean-François Molinari. That collaboration contributed to our <a href="https://www.sciencedirect.com/science/article/pii/S0013794425009798">review of machine learning for fracture mechanics</a>.</p>

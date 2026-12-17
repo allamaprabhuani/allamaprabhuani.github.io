@@ -1,7 +1,7 @@
 ---
 title: "Convolutional Neural Networks from Pixels to Feature Maps"
-subtitle: "Why MLPs fail on images, what a convolution actually does, and how to read what a trained CNN has learned."
-description: "A CNN tutorial from pixels to feature maps: why MLPs fail on images, how convolutions, padding, stride, and pooling work, with CIFAR-10 visualizations."
+subtitle: "How local filters and shared weights change the way a network learns from images."
+description: "Compare an MLP and a CNN on CIFAR-10, experiment with padding, stride and pooling, and inspect learned filters and feature maps."
 image:
   path: /assets/tutorials/04/mlp-vs-cnn-cifar.png
   width: 1412
@@ -24,17 +24,13 @@ related:
     note: "The same validation-loss checks still decide whether the CNN is learning."
 ---
 
-Flattening an image turns a neighbourhood into a long list. That is the
-first reason MLPs struggle with vision: the model has to relearn locality
-from scratch for every object, position, and scale.
+Suppose a network learns to detect an edge in the top left of an image.
+Can it use the same detector in the bottom right?
 
-A CNN is an MLP that **shares weights spatially**. Instead of one weight
-per input pixel, you have a 3 × 3 filter that slides across the image.
-That single change buys translation equivariance, parameter efficiency,
-and a useful inductive bias for any signal where neighbouring values are
-correlated: images, audio, time series, physical simulation fields.
-Pooling and the later architecture can then trade some of that
-equivariance for practical translation invariance.
+A convolutional layer **shares weights across locations**. The layer below
+slides each of 32 filters across the image. Each filter looks at a local
+3 × 3 patch across all three colour channels. The same weights detect
+the same pattern wherever the patch appears.
 
 ```python
 conv = nn.Conv2d(in_channels=3, out_channels=32,
@@ -44,8 +40,8 @@ y = conv(x)  # [batch, 3, height, width] -> [batch, 32, height, width]
 
 This tutorial does CNNs in three movements:
 
-1. **Why we need CNNs at all** — what breaks when you flatten a colour
-   image into a 3 072-element vector and hand it to an MLP.
+1. **Dense layers and images**: how the number of weights grows when
+   each hidden unit connects to every pixel.
 2. **The convolution operation** — kernels, strides, padding, pooling.
    The math is small; the inductive bias is enormous.
 3. **A trained CNN, opened up** — visualising the learned filters and
@@ -80,16 +76,17 @@ combinations such as colour edges and opponent-colour blobs.
   <figcaption>The same image, split into its three colour channels. The cat's eyes are bright in R, the green grass is bright in G, the sky-tinted shadows in B. A learned RGB filter can combine all three at once.</figcaption>
 </figure>
 
-## The killer flaw of MLPs on images — flattening
+## What changes when you flatten an image?
 
-An MLP needs a 1-D input. So before you can feed an image to one, you
-**flatten** it from `[C, H, W]` into a single long vector. That destroys
-the very thing that makes an image an image.
+Flattening converts `[C, H, W]` into a vector. With the original shape
+and ordering, you can reconstruct the image exactly. The difference is
+in the layer that follows: a dense layer gives each input its own weight
+per output, without requiring nearby pixels to be processed together.
 
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/04/flatten-loses-spatial.png' | relative_url }}"
        alt="Side-by-side: a 2D cat image and its 3072-element flattened version as a long thin strip">
-  <figcaption>Left — pixels know their neighbours. Right — the same pixels in arbitrary order. The MLP has to learn 2-D spatial structure from scratch, every single time, for every translation of every object.</figcaption>
+  <figcaption>Left: the image grid. Right: the same values in a fixed order. A dense layer can learn local patterns, but it does not automatically reuse a detector across positions.</figcaption>
 </figure>
 
 ## The other MLP problem — parameter explosion
@@ -116,8 +113,7 @@ reused everywhere.
 
 We trained both a 3-layer MLP and a 2-conv-block CNN on CIFAR-10 for a
 few epochs each. The MLP gets ~52 % test accuracy with **1.7 M
-parameters**; the CNN gets ~70 % with **300 k parameters** — six times
-smaller and significantly better.
+parameters**; the CNN gets ~70 % with **300 k parameters** in this run.
 
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/04/mlp-vs-cnn-cifar.png' | relative_url }}"
@@ -220,7 +216,7 @@ The notebook's 8 × 8 digit version of the same interpretation:
 
 ## What's in here
 
-- Why MLPs flatten the spatial structure of images and pay for it twice
+- How dense and convolutional layers differ in connectivity and parameter count
   (lost locality + parameter explosion)
 - The convolution operation with the output-size formula
 - Padding, stride, and pooling — the three knobs every CNN turns

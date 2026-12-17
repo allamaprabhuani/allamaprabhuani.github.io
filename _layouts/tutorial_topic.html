@@ -17,6 +17,9 @@ layout: default
   <p class="post-meta"><a href="/tutorials/">tutorials</a></p>
   <h1>{{ topic.title }}</h1>
   <p class="muted">{{ topic.description }}</p>
+  {% if topic.slug == 'scientific-ml' %}
+  <p>Related research: <a href="/research/phast/">Estimating fracture toughness from displacement measurements with PhAST</a>.</p>
+  {% endif %}
 </header>
 
 <nav class="topic-hubs" aria-label="Tutorial topic hubs">

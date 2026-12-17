@@ -19,7 +19,7 @@
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
           </svg>
-          <input type="search" class="search-input" placeholder="Search tutorials and posts…" autocomplete="off" spellcheck="false" />
+          <input type="search" class="search-input" placeholder="Search research, tutorials and posts…" autocomplete="off" spellcheck="false" />
           <kbd class="search-esc">esc</kbd>
           <button class="search-close" type="button" data-close aria-label="Close search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>

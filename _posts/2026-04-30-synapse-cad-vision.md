@@ -36,7 +36,7 @@ It is not "ChatGPT for CAD." It is a working engineer with a textbook open on it
 > Anyone, anywhere, designing real engineered components from a sentence — and getting back a part that
 > a real machine shop can hold tolerances on, with citations from real handbooks for every number.
 
-## What it actually does
+## How I imagined it working
 
 <div class="flow-diagram" aria-hidden="true">
   <div class="flow-step">
@@ -60,35 +60,14 @@ It is not "ChatGPT for CAD." It is a working engineer with a textbook open on it
 
 ## The non-negotiable
 
-**Every number SynaCAD outputs is computed by a validated solver.** Not invented by the language model,
-not interpolated from training data, not vibes. The LLM understands your *intent*, picks the *right
-classical method*, and writes the report. The numbers come from a function that, given the same input,
-returns the same output — and whose source you can read.
+I wanted to be able to ask a very simple question about any number in the report: **where did that come from?**
 
-This is the line between "interesting demo" and "thing you can put your name on a drawing for."
+Take a bolted joint. I'd want to see the loads and dimensions the assistant had understood, the handbook reference for the calculation and the assumptions that made it applicable. Then I'd want to run the calculation myself. Getting the same answer twice wouldn't help if we'd picked the wrong method in the first place.
 
-## Design decisions worth naming
-
-1. **Solver-first, LLM-second.** The model decides which calculation to run; the calculation runs in
-   plain Python. No tool call, no hallucinated stress.
-2. **Citations for every number.** Every result links back to a page in Bruhn / Niu / ESDU or to a
-   peer-reviewed paper. If we can't cite it, we don't ship it.
-3. **Open by default.** The bolted-joint solver is already MIT-licensed. The phase-field solver goes
-   public the moment the paper hits arXiv. SynaCAD's classical-tools layer follows.
-4. **Manufacturing-aware from day one.** Drawings come out with GD&T that's actually holdable on a
-   real shop floor. We are not trying to impress a CAD reviewer; we are trying to make a real part.
-5. **No mystery in the loop.** A junior engineer should be able to read SynaCAD's report and learn
-   *why* the part is sized the way it is, not just trust the answer.
+The language model's job would be to interpret the request, suggest a method and explain the result. A solver checked against reference cases would do the arithmetic. The drawing and manufacturing instructions in the diagram were ambitions for the project, not tested outputs.
 
 ## Where it landed
 
-This was the OSV Fellowship 2026 concept pitch. The application was declined on 2026-05-19, so the standalone
-SynaCAD project is archived. The useful parts now fold back into the main research track: differentiable phase-field
-solvers, open engineering tools, and thesis/paper artefacts.
+I pitched SynaCAD for the 2026 OSV Fellowship. The application was declined on 19 May, and I archived the standalone project.
 
-If this resonates — collaborators, manufacturers, advisors, students who want to test it on their own
-parts — [get in touch](/#elsewhere).
-
----
-
-<p class="muted">Archived OSV 2026 concept note. The standalone pitch site is no longer an active project surface.</p>
+The question about where a number comes from has stayed with me. In my fracture research, you can now read the [PhAST source code](https://github.com/CEMS-Lab/PhAST) alongside the [solver benchmarks](/research/phast/). That's a separate project, but it's the sort of trail I wanted an engineer to be able to follow.

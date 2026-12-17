@@ -1,7 +1,7 @@
 ---
 title: "PINN Tutorial in PyTorch: Damped Oscillator, Autograd, and Inverse Problems"
-subtitle: "Data, physics, or both? A damped oscillator compares all three on the same architecture, then bridges to inverse problems and neural operators."
-description: "A PyTorch PINN tutorial using a damped oscillator: compare data-only, physics-only, and hybrid models; use autograd for derivatives; connect to inverse problems."
+subtitle: "What can a network predict after the last observation? Compare three models of a damped oscillator."
+description: "Use PyTorch autograd to evaluate an oscillator equation, compare data-only, physics-only and hybrid training, and see how an inverse problem would be set up."
 image:
   path: /assets/tutorials/05/hero-three-models.png
   width: 1737
@@ -14,7 +14,7 @@ tags: [pinn, physics, pytorch, autograd, scientific-ml]
 notebook: notebooks/05-pinns.ipynb
 runtime: "70 min"
 duration: "PT70M"
-hook: "Use torch.autograd.grad to make a neural network obey an ODE, then turn the same idea into an inverse problem."
+hook: "Compare each prediction with the exact solution and check where the equation supplies information beyond the data."
 related:
   - title: "PyTorch autograd basics"
     url: /tutorials/01-ml-training-basics/
@@ -24,14 +24,13 @@ related:
     note: "The same MLP architecture before physics enters the loss."
 ---
 
-The failure mode that makes PINNs interesting is extrapolation. A plain
-neural network can fit the data you showed it and still become useless
-the moment you ask what happens next.
+Suppose you observe a damped oscillator for less than half a cycle.
+How well can you predict the next turning point?
 
-A PINN is a neural network with a **physics term in the loss**. That's the
-whole idea. The rest is engineering: what to put in the loss, how to weight
-it, and why your first PINN will train to a flat function unless you do a
-few specific things.
+A physics-informed neural network (PINN) includes a **physics term in
+the loss**. Here it penalises deviations from the equation of motion.
+The equation alone also admits zero displacement at all times, so the
+initial displacement and velocity matter.
 
 ```python
 # Track derivatives with respect to input time.
@@ -65,14 +64,14 @@ the structure and core demo are his — go read the original.
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/05/hero-three-models.png' | relative_url }}"
        alt="Three side-by-side panels comparing a data-only NN, a physics-only PINN, and a hybrid PINN extrapolating a damped oscillator">
-  <figcaption>Same network architecture, same 12 noisy points (yellow region). The data-only NN flatlines outside its training window; the physics-only PINN gets the dynamics; the hybrid does both.</figcaption>
+  <figcaption>All three networks have the same architecture. The data-only model uses the 12 measurements, the physics-only model uses the equation and initial conditions, and the hybrid uses both sources of information.</figcaption>
 </figure>
 
 ## Try it before you read it
 
 Slide through training epochs and watch the **hybrid PINN** find the
 oscillation. The yellow region is where it has data; everything to the
-right is extrapolation.
+right lies beyond the measurements but still within the physics training interval.
 
 <div class="tutorial-interactive">
   <iframe src="{{ '/assets/tutorials/05/training-interactive.html' | relative_url }}"
@@ -82,23 +81,23 @@ right is extrapolation.
 
 ## The setup
 
-Light underdamped oscillator, $$\omega_0 = 2\pi$$ (period 1, one full cycle
-in the window) and $$\zeta = 0.05$$. 12 noisy observations in
-$$t \in [0, 0.4]$$. The exact solution is a decaying cosine — which lets us
-measure error directly across the full window $$t \in [0, 1]$$.
+The figures use $$\omega_0 = 2\pi$$, about one cycle over $$[0,1]$$.
+The notebook uses $$\omega_0 = 4\pi$$, about two cycles, so its plots
+will differ. Both use $$\zeta = 0.05$$ and 12 noisy observations in
+$$[0,0.4]$$. We can check predictions against the exact solution over
+the full interval.
 
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/05/setup.png' | relative_url }}"
        alt="The damped oscillator with the 12 noisy data points and the training window highlighted">
-  <figcaption>The data we get to see (red dots, yellow region) vs the truth (blue line). Everything past 0.4 is extrapolation.</figcaption>
+  <figcaption>The red dots are the observations. The blue curve is the exact solution, including the unobserved interval after 0.4.</figcaption>
 </figure>
 
 ## The extrapolation tax
 
-If you only care about one figure on this page, make it this one. **Plain
-NNs diverge the moment the data runs out.** Pure PINNs are stable but slow.
-Hybrid (data + physics) gives error a couple orders of magnitude lower
-than either, across the whole window.
+In this example the data-only prediction drifts away from the exact
+solution after the observations end. Compare the errors near the next
+turning point. Does adding measurements to the physics loss help there?
 
 Why does the data-only NN fail outside the training window? It is only
 penalised on $$t \in [0,0.4]$$. Beyond that interval, the prediction is
@@ -112,8 +111,8 @@ differential equation rather than only by the observed data.
 
 <figure class="tutorial-fig">
   <img src="{{ '/assets/tutorials/05/error-comparison.png' | relative_url }}"
-       alt="Absolute error vs t for NN, PINN, hybrid on log scale; NN explodes after 0.4">
-  <figcaption>Log-scale absolute error. The NN's curve hockey-sticks the second extrapolation begins.</figcaption>
+       alt="Absolute error over time for the three networks on a logarithmic scale">
+  <figcaption>Lower values mean smaller absolute errors. Compare the curves before and after the last observation at 0.4.</figcaption>
 </figure>
 
 ## Watch the hybrid learn
@@ -129,39 +128,34 @@ differential equation rather than only by the observed data.
 - The damped-harmonic-oscillator ODE, with the exact solution for ground truth
 - A 12-point noisy dataset that only covers the *easy* part of the trajectory
 - Three models, same architecture: **NN (data only)**, **PINN (physics only)**, **hybrid (data + physics)**
-- The `torch.autograd.grad` recipe for higher-order PDE residuals
-- Soft initial conditions, loss balancing, and the activation-function rule that bites everyone once
-- A pointer at **inverse problems** — recover the unknown $$\omega_0$$ and $$\zeta$$ from the same 12 points
+- Using `torch.autograd.grad` twice to evaluate the oscillator residual
+- Soft initial conditions and loss balancing
+- An inverse question: could we estimate $$\omega_0$$ and $$\zeta$$ from the observations?
 - A pointer at **neural operators** — what comes when one trained model needs to solve a *family* of problems
 
 ## Why this matters for my own research
 
-There is a clean inversion of the workflow you just did. We **gave** the
-network the equation and asked it to find the function. You can also
-**give** it the function (some experimental measurements) and ask it to
-find the equation — specifically, the *coefficients* of the equation.
+In the forward problem we know the frequency and damping and predict
+displacement. In the **inverse problem** we measure displacement and
+ask which frequency and damping could explain it.
 
-Treat $$\omega_0$$ and $$\zeta$$ as `torch.nn.Parameter`s and put them into
-the optimiser alongside the network weights. PyTorch's autograd will
-backpropagate the data-loss gradient all the way through the physics
-residual to those two parameters. This is called an **inverse problem**,
-and it's the engineering version of the "discover the laws of physics
-from data" pitch.
+The notebook keeps both coefficients fixed. To estimate them, we would
+replace the constants in the residual with trainable parameters and
+optimise them alongside the network weights. The residual depends directly
+on the coefficients; the observations constrain the displacement curve.
+The notebook does not test whether the 12 points identify both coefficients.
 
-This is the bridge between toy PINNs like this one and my own research
-on [PhAST](https://cems-lab.github.io/PhAST/) — a PyTorch-native,
-differentiable fracture-mechanics solver whose public inverse benchmark
-recovers the material toughness $$G_c$$ from displacement observations.
-The maths is
-genuinely harder (the energy is non-convex, damage cannot heal, the
-time-stepping is conditionally stable) but the autograd pattern is
-literally what you wrote above.
+In [PhAST](/research/phast/), the inverse question is which fracture
+toughness $$G_c$$ explains observed displacements. Here the distinction
+is how we predict displacement: PhAST differentiates through a numerical
+fracture solver, while the PINN fits a network subject to an equation.
 
 ## Where to go after PINNs
 
-A PINN trains **one network for one problem**. Change a coefficient or a
-geometry, you retrain. Neural operators learn the *solution map* — same
-model handles a whole family of inputs in milliseconds:
+This PINN takes only time as input, so changing the oscillator requires
+a new fit. Neural operators instead learn a map from inputs such as a
+forcing function to a solution field. These references introduce that
+idea; the notebook does not train an operator.
 
 - [**DeepONet**](https://arxiv.org/abs/1910.03193) (Lu &amp; Karniadakis, 2019)
 - [**Fourier Neural Operator (FNO)**](https://arxiv.org/abs/2010.08895)
