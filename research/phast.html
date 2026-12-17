@@ -16,7 +16,7 @@ image: https://raw.githubusercontent.com/CEMS-Lab/PhAST/599157fa2ada71887ce59949
   <h2>Why I built PhAST in PyTorch</h2>
   <p>My first idea was to build a hybrid model. I wanted to use <a href="https://akantu.readthedocs.io/en/latest/">Akantu</a> for the finite element calculations and couple it to a neural network.</p>
   <p>In my implementation, the finite element data lived in arrays on the CPU, while the network worked with tensors on the GPU. Passing data between the two took enough time that I wanted to try keeping both calculations in PyTorch. That’s how <a href="https://cems-lab.github.io/PhAST/">PhAST</a> began.</p>
-  <p>I owe a lot to Akantu and to the people at <a href="https://www.epfl.ch/labs/lsms/">EPFL’s Computational Solid Mechanics Laboratory</a> who supported me along the way.</p>
+  <p>I owe a lot to <a href="https://gitlab.com/akantu/akantu">Akantu</a> and to the people at <a href="https://www.epfl.ch/labs/lsms/">EPFL’s Computational Solid Mechanics Laboratory</a> who supported me along the way. I developed PhAST under the supervision of <a href="https://www.saponnusami.com/">Dr Sathiskumar Anusuya Ponnusami</a>.</p>
 </section>
 
 <section id="forward">
