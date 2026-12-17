@@ -6,15 +6,11 @@ date: 2026-06-16
 tags: [software-engineering, AI, infrastructure]
 ---
 
-Most software is still built for humans clicking through screens.
+“Make this fracture simulation faster.”
 
-Our docs say things like *"go to this URL, click this button, open this settings panel."* But increasingly, the user is not the human directly. **The user is the human's agent.**
+I could give an agent that instruction in a single line. It takes me a lot longer to explain what I’d accept as a speedup.
 
-This fundamentally changes what we are building. We are entering the era of what Andrej Karpathy calls *Software 3.0*. If Software 1.0 was humans writing explicit code, and Software 2.0 was neural networks learning into weights, Software 3.0 is humans programming LLMs through prompts, context, tools, and instructions. The context window itself is the new program.
-
-### What I want an agent to check
-
-Take a task from my corner of computational mechanics: “Make this fracture simulation faster.”
+Andrej Karpathy calls this way of programming in natural language *Software 3.0*. In my work, much of the programming still goes into the tools the agent can use to check its answer.
 
 Suppose the agent comes back with a shorter run time. My first question is whether we're still solving the same problem. Did we use the same mesh, load steps and solver tolerances? Did the reaction force change? Did the crack take a different path?
 

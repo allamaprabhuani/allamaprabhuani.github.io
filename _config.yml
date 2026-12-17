@@ -62,6 +62,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - scripts/review_prose.py
   - .sass-cache
   - .jekyll-cache
   - notebooks/.ipynb_checkpoints
