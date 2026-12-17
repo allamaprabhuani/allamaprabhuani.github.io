@@ -28,7 +28,7 @@ image: /assets/blog/annotated-phase-field/fig1-sharp-vs-diffuse.png
 
 <section>
   <h2>Evaluating machine learning for fracture</h2>
-  <p>Suppose a learned model predicts the peak load correctly but sends the crack down the wrong side of a hole. Would I trust it to tell me where to put the next hole? That’s the kind of design decision I have in mind when I think about how to test a model.</p>
+  <p>When I compare a learned model with a fracture simulation, I’m interested in where the damage develops as well as the load at which the material fails. Two models can agree on the peak load and still predict different crack paths.</p>
   <p>Our <a href="/publications/fracture-review/">review of machine learning in fracture and damage mechanics</a> examines how researchers use and validate learned models. I’m particularly interested in whether we can use them to speed up design optimisation while keeping the finite element solver in charge of checking each proposed update.</p>
   <p><a href="{% post_url 2026-12-17-checking-a-faster-solver %}">What would I check before calling a fracture solver faster?</a></p>
 </section>
