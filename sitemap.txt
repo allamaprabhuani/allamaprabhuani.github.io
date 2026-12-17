@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+---
+{% assign entries = site.pages | concat: site.posts | concat: site.tutorials | sort: 'url' -%}
+{% for entry in entries -%}
+{% if entry.layout and entry.sitemap != false -%}
+{% unless entry.robots contains 'noindex' -%}
+{{ entry.url | absolute_url }}
+{% endunless -%}
+{% endif -%}
+{% endfor -%}
