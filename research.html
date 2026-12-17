@@ -7,7 +7,7 @@ image: /assets/blog/annotated-phase-field/fig1-sharp-vs-diffuse.png
 ---
 <header class="blog-header">
   <h1>Research</h1>
-  <p class="muted">My research connects numerical simulation, inverse problems and machine learning. Fracture is a demanding test: a small difference in material properties can change the path of a crack. Can we work backwards from the damage we observe to infer those properties?</p>
+  <p class="muted">I use phase-field models to study how damage develops into a crack. I’m interested in two ways of working backwards from a simulation: inferring material properties from measurements and finding changes to a design that could delay failure.</p>
 </header>
 
 <section>
@@ -28,7 +28,8 @@ image: /assets/blog/annotated-phase-field/fig1-sharp-vs-diffuse.png
 
 <section>
   <h2>Evaluating machine learning for fracture</h2>
-  <p>A model can match the peak load yet put the crack in the wrong place. The choice of test depends on what the prediction will be used for. Our <a href="{{ '/publications/fracture-review/' | relative_url }}">review of machine learning in fracture and damage mechanics</a> examines how researchers use and validate learned models.</p>
+  <p>Suppose a learned model predicts the peak load correctly but sends the crack down the wrong side of a hole. Would I trust it to tell me where to put the next hole? That’s the kind of design decision I have in mind when I think about how to test a model.</p>
+  <p>Our <a href="/publications/fracture-review/">review of machine learning in fracture and damage mechanics</a> examines how researchers use and validate learned models. I’m particularly interested in whether we can use them to speed up design optimisation while keeping the finite element solver in charge of checking each proposed update.</p>
   <p><a href="{% post_url 2026-12-17-checking-a-faster-solver %}">What would I check before calling a fracture solver faster?</a></p>
 </section>
 <section>

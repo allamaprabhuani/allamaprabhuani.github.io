@@ -9,8 +9,6 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
-from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
@@ -19,9 +17,9 @@ TOOLS = ROOT / "vendor/quiron/scripts"
 
 class Paragraphs(HTMLParser):
     """Take paragraph text, leaving menus, code blocks and headings out."""
-    def __init__(self):
+    def __init__(self, standalone=False):
         super().__init__()
-        self.main = False
+        self.main = standalone
         self.current = None
         self.text = []
 
@@ -45,17 +43,20 @@ class Paragraphs(HTMLParser):
 
 def review(directory):
     files = []
-    for loc in ElementTree.parse(SITE / "sitemap.xml").iterfind(".//{*}loc"):
-        route = urlsplit(loc.text).path.strip("/")
-        page = SITE / route / "index.html"
-        if not page.is_file():
+    for page in sorted(SITE.rglob("*.html")):
+        relative = page.relative_to(SITE)
+        html = page.read_text(encoding="utf-8")
+        parser = Paragraphs(standalone="<main" not in html)
+        parser.feed(html)
+        parser.close()
+        if not any(p.strip() for p in parser.text):
+            print(f"No paragraph text: {relative}", flush=True)
             continue
-        parser = Paragraphs()
-        parser.feed(page.read_text(encoding="utf-8"))
-        if parser.text:
-            draft = directory / ((route or "home").replace("/", "_") + ".txt")
-            draft.write_text("\n\n".join(parser.text), encoding="utf-8")
-            files.append(draft)
+        route = relative.parent if page.name == "index.html" else relative.with_suffix("")
+        draft = directory / (("_".join(route.parts) or "home") + ".txt")
+        draft.write_text("\n\n".join(parser.text), encoding="utf-8")
+        files.append(draft)
+    print(f"Reviewing {len(files)} rendered pages", flush=True)
     if not files:
         raise SystemExit("No rendered prose found. Build the site first.")
     subprocess.run([sys.executable, TOOLS / "aimeter.py", *files], check=True)
