@@ -11,10 +11,12 @@ As a Yeoman of the Worshipful Company of Tin Plate Workers alias Wire Workers, I
 
 <figure style="margin:1.5rem 0">
   <img src="/assets/blog/drapers-2026-award.jpg" width="1560" height="1248" alt="Allamaprabhu Ani and Elizabeth Bonfield holding the Travelling Fellowship certificate" style="width:100%;height:auto;">
-  <figcaption class="muted">Receiving the award from the Master, Elizabeth Bonfield. Photograph by Liveryman John Canning.</figcaption>
+  <figcaption class="muted">I was one of four prize-winners to receive a certificate from the Master, Elizabeth Bonfield, that evening. Photograph by Liveryman John Canning.</figcaption>
 </figure>
 
 Most of my preparations had been rather practical: finding a dinner jacket that fitted and making sure I knew where to meet Professor Grattan. Neil Lyon, the Company’s Clerk, had sent us a note about a less familiar detail. When the Master “takes wine” with the Yeomen, you stand, face her and raise your glass. I appreciated knowing what that invitation meant before I walked through the door.
+
+The Beadle led us in two carols at dinner. After our rendition of *The Twelve Days of Christmas*, I can see why the Company called it “a noisy Christmas Court Dinner” in its [December newsletter](https://mailchi.mp/tinplateworkers/welcome-to-our-nov26-newsletter-13059847)!
 
 There is a connection between this dinner in London and a lecture room in Munich. Earlier this year, the Company’s Travelling Fellowship helped me [present my research at WCCM-ECCOMAS]({% post_url 2026-07-28-wccm-eccomas-2026 %}). I spoke about whether a computer can learn to predict how a crack will grow, and how to check that prediction against the mechanics before trusting it. On my CV, the award takes up one line. For me, it meant being able to stand in that room and discuss the work with people who study the same problem.
 
@@ -27,11 +29,11 @@ For all the splendour of Drapers’ Hall, one of my favourite photographs from t
 
 Back in March, Professor Grattan gave me a piece of advice before my fellowship interview: no slides needed, just explain why the work matters. I’m grateful to him for his encouragement, and to Mr Nick O’Shea, who led the interview panel, and his fellow panellists for their confidence in my research.
 
-My warm thanks to the Master, Elizabeth Bonfield, the Deputy Master, Captain Chris Groves RN, the Wardens and the Court of Assistants for their hospitality. I’m especially grateful to Neil Lyon for making the traditions of the evening feel familiar, and to David Henderson-Begg for making me feel welcome at the Yeoman Meet in September.
+My warm thanks to the Master, Elizabeth Bonfield, the Deputy Master, Captain Chris Groves RN, and the Court of Assistants for their hospitality. I’m grateful, too, to the Wardens, John Miers and David Henderson-Begg. David made me feel very welcome at the Yeoman Meet in September, as Neil Lyon did at Drapers’ Hall.
 
 <figure style="margin:1.5rem 0">
   <img src="/assets/blog/drapers-2026-yeomen.jpg" width="1560" height="1087" alt="Group photograph beneath the portrait of King Charles III at Drapers’ Hall" style="width:100%;height:auto;" loading="lazy">
-  <figcaption class="muted">Together at Drapers’ Hall on 9 December 2026. Photograph by Liveryman John Canning.</figcaption>
+  <figcaption class="muted">With my fellow Yeomen at Drapers’ Hall. Fifteen of us came to dinner on 9 December 2026. Photograph by Liveryman John Canning.</figcaption>
 </figure>
 
 ### Earlier in the year: the Yeoman Meet
