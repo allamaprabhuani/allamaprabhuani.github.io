@@ -1,0 +1,7 @@
+<nav class="resource-links paper-links" aria-label="{{ include.label }} resources">
+  {% if include.summary %}
+    <a href="/publications/{{ include.slug }}/">{% include icon.html name="quote" %}Summary and citation</a>
+  {% endif %}
+  <a href="https://doi.org/{{ include.doi }}">{% include icon.html name="external-link" %}Journal article</a>
+  <a href="/assets/citations/{{ include.slug }}.bib" download>{% include icon.html name="download" %}BibTeX</a>
+</nav>

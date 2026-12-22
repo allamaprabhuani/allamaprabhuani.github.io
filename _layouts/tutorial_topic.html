@@ -22,12 +22,7 @@ layout: default
   {% endif %}
 </header>
 
-<nav class="topic-hubs" aria-label="Tutorial topic hubs">
-  {% for item in site.data.tutorial_topics %}
-    <a {% if item.slug == topic.slug %}aria-current="page"{% endif %} href="{{ item.permalink }}">{{ item.title | replace: " Tutorials", "" }}</a>
-  {% endfor %}
-</nav>
-
+{% include tutorial-topics.html active=topic.slug %}
 <ul class="post-list tutorial-list">
 {% for t in sorted %}
 {% assign tutorial_slug = t.path | split: "/" | last | replace: ".md", "" %}

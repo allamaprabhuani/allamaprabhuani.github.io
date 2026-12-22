@@ -74,7 +74,7 @@ permalink: /talks/
 .gallery-title {
   font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
   line-height: 1.4;
 }
 .gallery-venue {
@@ -86,26 +86,6 @@ permalink: /talks/
   margin-bottom: 16px;
   font-size: 0.92rem;
   line-height: 1.55;
-}
-.gallery-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.gallery-link {
-  font-size: 0.85rem;
-  text-decoration: none;
-  font-weight: 500;
-  color: var(--ink);
-  background: color-mix(in srgb, var(--card) 76%, transparent);
-  border: 1px solid var(--rule);
-  padding: 5px 10px;
-  border-radius: 6px;
-  transition: background 0.2s;
-}
-.gallery-link:hover {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
-  color: var(--accent);
 }
 </style>
 
@@ -121,11 +101,11 @@ permalink: /talks/
       <div class="gallery-venue">WCCM-ECCOMAS 2026, Munich &middot; MS220A</div>
       <p class="gallery-summary">When can a fracture solver accept a neural network's prediction of damage? I presented a method that checks each proposed update against the mechanics and returns to the original solver if the proposal fails.</p>
       <p class="gallery-summary">Accepted abstract: <em>A Hybrid Neural Operator Framework for Accelerating Phase-Field Fracture Simulations</em>.</p>
-      <div class="gallery-links">
-        <a href="{% post_url 2026-07-28-wccm-eccomas-2026 %}" class="gallery-link">Conference note</a>
-        <a href="/research/phast/" class="gallery-link">PhAST research</a>
-        <a href="https://cems-lab.github.io/PhAST/" class="gallery-link">PhAST documentation</a>
-      </div>
+      <nav class="resource-links" aria-label="WCCM-ECCOMAS resources">
+        <a href="{% post_url 2026-07-28-wccm-eccomas-2026 %}">{% include icon.html name="file-text" %}Conference note</a>
+        <a href="/research/phast/">{% include icon.html name="boxes" %}PhAST research</a>
+        <a href="https://cems-lab.github.io/PhAST/">{% include icon.html name="book-open" %}Documentation</a>
+      </nav>
     </div>
   </article>
 

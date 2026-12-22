@@ -1,7 +1,7 @@
 (function(){
   var C = window.SITE_CONFIG || { BGS: [], ACCENTS: [], CURSORS: [] };
   var BGS = C.BGS, ACCENTS = C.ACCENTS;
-  var INTERACTIVE_SELECTOR = 'a, button, .photo, .upvote, .nav-btn, .btn-action, [tabindex="0"]';
+  var INTERACTIVE_SELECTOR = 'a, button, .photo, .upvote, .nav-btn, [tabindex="0"]';
 
   function reveal(){ document.body.classList.remove('landing'); }
 
@@ -13,6 +13,16 @@
   }
 
   document.addEventListener('DOMContentLoaded', function(){
+    // The sticky navigation wraps onto additional rows on smaller screens.
+    var nav = document.querySelector('.topnav');
+    if (nav) {
+      function updateNavHeight() {
+        document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+      }
+      updateNavHeight();
+      if (window.ResizeObserver) new ResizeObserver(updateNavHeight).observe(nav);
+    }
+
     var photo = document.querySelector('.hero-photo .photo');
     if (photo) {
       photo.addEventListener('click', function(e){

@@ -1,0 +1,7 @@
+<nav class="resource-links topic-hubs" aria-label="Tutorial topics">
+  {% for item in site.data.tutorial_topics %}
+    <a href="{{ item.permalink }}"{% if item.slug == include.active %} aria-current="page"{% endif %}>
+      {% include icon.html name=item.icon %}{{ item.label }}
+    </a>
+  {% endfor %}
+</nav>

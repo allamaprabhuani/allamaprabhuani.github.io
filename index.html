@@ -87,22 +87,9 @@ description: Allamaprabhu Ani leads development of PhAST and researches differen
   text-wrap: pretty;
 }
 .hero-links, .social-links {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 26px;
   margin-top: 22px;
 }
-.hero-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 .94rem/1.5 var(--font-ui);
-  min-height: 40px;
-  border: 0;
-}
-.hero-links a:hover { text-decoration: underline; }
-.hero-links .si-icon { width: 18px; height: 18px; }
 .social-links { margin-top: 10px; gap: 10px; }
 @media (max-width: 570px) {
   .hero-links { display: grid; grid-template-columns: auto auto; gap: 4px 18px; }
@@ -163,11 +150,11 @@ description: Allamaprabhu Ani leads development of PhAST and researches differen
       <p class="tag">As a doctoral researcher at <a href="https://www.citystgeorges.ac.uk/about/people/research-students/allamaprabhu-ani">City St George’s, University of London</a>, I lead development of <a href="https://cems-lab.github.io/PhAST/">PhAST</a>, an open-source PyTorch solver for simulating fracture.</p>
     </div>
   </div>
-  <nav class="hero-links" aria-label="Research and CV">
-    <a href="/research/"><span class="si-icon" style="--mask:url('/assets/icons/flask-conical.svg')" aria-hidden="true"></span>Research</a>
-    <a href="/publications/"><span class="si-icon" style="--mask:url('/assets/icons/library-big.svg')" aria-hidden="true"></span>Publications</a>
-    <a href="/research/phast/"><span class="si-icon" style="--mask:url('/assets/icons/boxes.svg')" aria-hidden="true"></span>PhAST</a>
-    <a href="/assets/cv-academic.pdf"><span class="si-icon" style="--mask:url('/assets/icons/file-text.svg')" aria-hidden="true"></span>Academic CV</a>
+  <nav class="hero-links resource-links" aria-label="Research and CV">
+    <a href="/research/">{% include icon.html name="flask-conical" %}Research</a>
+    <a href="/publications/">{% include icon.html name="library-big" %}Publications</a>
+    <a href="/research/phast/">{% include icon.html name="boxes" %}PhAST</a>
+    <a href="/assets/cv-academic.pdf">{% include icon.html name="graduation-cap" %}Academic CV</a>
   </nav>
   <div class="social-links" role="group" aria-label="Social and contact links">
     <a href="mailto:allamaprabhuani@gmail.com" aria-label="Email" title="Email" class="social-link">

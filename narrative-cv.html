@@ -20,54 +20,53 @@ permalink: /narrative-cv/
 }
 </script>
 
-<header class="blog-header narrative-cv-header">
-  <p class="footer-kicker">curriculum vitae</p>
+<header class="blog-header">
   <h1>Narrative CV</h1>
-  <p class="muted">Allamaprabhu Ani &middot; London, United Kingdom</p>
+  <p class="muted">Allamaprabhu Ani &middot; London, UK</p>
+  {% include cv-links.html %}
 </header>
 
-<div class="narrative-cv-actions" aria-label="CV links">
-  <a href="/assets/resume-master.pdf" target="_blank" rel="noopener noreferrer">Industry Resume (PDF)</a>
-  <a href="/assets/cv-academic.pdf" target="_blank" rel="noopener noreferrer">Academic CV (PDF)</a>
-  <a href="https://scholar.google.com/citations?user=dX3xKGsAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-  <a href="https://www.linkedin.com/in/allamaprabhu-ani" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-</div>
-
 <article class="narrative-cv">
+  <p class="cv-intro">I’m a doctoral researcher at City St George’s, University of London, writing up my PhD on <a href="/research/">damage and fracture</a>. What fascinates me about phase-field models is that I can study how a crack grows without having to specify its path in advance.</p>
+
   <section>
-    <h2>Research Direction</h2>
-    <p>I am a PhD candidate in computational mechanics and scientific machine learning, working at the point where numerical methods, high-performance computing, and learning-based models can inform one another. My research focuses on phase-field fracture, differentiable simulation, inverse problems, and the use of machine learning in mechanics. I am registered at City St George's, University of London, where I also contribute as a Graduate Teaching Assistant.</p>
-    <p>Two questions guide my <a href="/research/">research</a>. What can measurements tell us about the material properties that govern fracture? When can a solver use a learned prediction without compromising the mechanics?</p>
+    <h2>From Akantu to PhAST</h2>
+    <p><a href="https://gitlab.com/akantu/akantu">Akantu</a> was the first open-source finite element software I tried. I learnt a great deal from it. My original plan was to couple it with a neural network, but moving data back and forth between CPU arrays and GPU tensors became a bottleneck.</p>
+    <p>That got me curious about doing the finite element calculations in PyTorch itself. Could I then use automatic differentiation to work backwards from measurements and find out how much energy it takes to grow a crack?</p>
+    <p>I built <a href="/research/phast/">PhAST</a> to explore that idea. It’s an open-source, GPU-accelerated finite element solver for dynamic fracture. I lead its <a href="/research/contributions/">development</a> and maintain the <a href="https://cems-lab.github.io/PhAST/">documentation and examples</a>.</p>
   </section>
 
   <section>
-    <h2>Research and Software</h2>
-    <p><a href="/research/phast/">PhAST</a> · <a href="/research/contributions/">Author contributions</a> · <a href="/research/benchmarks/">Benchmark results</a> · <a href="/publications/">Publications</a></p>
-    <p>I lead development and maintenance of <a href="https://cems-lab.github.io/PhAST/">PhAST</a>, an open, PyTorch-native, GPU-accelerated differentiable solver for phase-field fracture. The work brings explicit dynamics, staggered damage solves, and autograd-compatible inverse analysis into one research codebase. The associated <a href="https://doi.org/10.1016/j.cma.2026.119547">journal article</a>, co-authored with Jean-François Molinari, Ghatu Subhash, and Sathiskumar Anusuya Ponnusami, presents the formulation, benchmarks, and inverse-analysis examples.</p>
-    <p>I am lead author of <a href="https://doi.org/10.1016/j.engfracmech.2025.111778">Machine learning for computational fracture and damage mechanics: status and perspectives</a>, published in <em>Engineering Fracture Mechanics</em> with collaborators at EPFL, the University of Florida, and City St George's. The review maps how machine learning is being used across fracture and damage mechanics, while distinguishing credible opportunities from open questions in validation, data, and physical consistency.</p>
+    <h2>What Can We Learn from Displacement?</h2>
+    <p>In one of our <a href="/research/benchmarks/#inverse">numerical tests</a>, we used two methods to estimate fracture energy from simulated displacements. We knew the answer because we’d generated the data ourselves. Brent’s method came closer, with an error of 1.65% compared with 2.22% for our gradient-based fit.</p>
+    <p>Then we checked the displacements at 88 points we’d left out of the fit. This time the gradient-based method was more accurate. With experimental data, where we don’t know the answer, how much confidence should we place in a material property just because the displacements agree?</p>
+    <p><a href="https://www.saponnusami.com/">Dr Sathiskumar Anusuya Ponnusami</a> supervised my work on PhAST. We wrote the <a href="https://doi.org/10.1016/j.cma.2026.119547">paper</a> with Professors Jean-François Molinari and Ghatu Subhash. I’m grateful to Professor Molinari and his group at <a href="https://www.epfl.ch/labs/lsms/">EPFL</a> for their support during my visit in 2025. I also led our <a href="https://doi.org/10.1016/j.engfracmech.2025.111778">review of machine learning in fracture and damage mechanics</a> for <em>Engineering Fracture Mechanics</em>.</p>
   </section>
 
   <section>
-    <h2>Engineering Background</h2>
-    <p>Before doctoral research, I founded Aeroknacks, where I built aerospace structural-analysis and hand-calculation automation tools. That work translated established design references, including E. F. Bruhn, Michael Niu, Boeing Design Manuals, and ESDU data, into practical Excel-VBA and engineering-software workflows. It covered fastener load transfer, lug strength, plastic bending, buckling, composite laminate calculations, and bolted-joint stress fields.</p>
-    <p><a href="/research/aerospace/">How I automated structural checks at Aeroknacks</a></p>
+    <h2>Engineering Before My PhD</h2>
+    <p>Before starting my PhD, I founded <a href="/research/aerospace/">Aeroknacks</a>. I wrote tools in Excel and VBA so aerospace engineers could repeat hand calculations as a design changed. For a bolted joint, for instance, they could change the fastener layout and check how the load was shared. I drew on the work of E. F. Bruhn and Michael Niu as well as Boeing’s design manuals and ESDU data.</p>
   </section>
 
   <section>
-    <h2>Teaching and Communication</h2>
-    <p>At City St George's, I support <a href="/teaching/#university-teaching">engineering students</a> with mechanics, materials, manufacturing, wind turbine tower design and Siemens NX CAD. While assisting Dr Sathiskumar Anusuya Ponnusami at Queen Mary University of London, I created a series of <a href="/tutorials/">open tutorials</a> on machine learning and PyTorch. I continue to maintain them.</p>
-    <p>My teaching support was recognised with the 2026 School of Science and Technology Dean's Award for Outstanding Teaching Support. I value clear exposition as part of technical work: an implementation or model is more useful when someone else can understand, reproduce, and question it.</p>
+    <h2>Teaching Engineering</h2>
+    <p>As a <a href="/teaching/#university-teaching">Graduate Teaching Assistant at City St George’s</a>, I help students design a wind turbine tower and work through their calculations. I also teach 3D modelling and engineering drawing in Siemens NX. In April 2026, I received the School of Science and Technology Dean’s Award for Outstanding Teaching Support following a nomination from my students.</p>
+    <p>While assisting Dr Ponnusami at Queen Mary University of London, I wrote a series of <a href="/tutorials/">open tutorials</a> that I still maintain. Students start by calculating a gradient by hand. By the last tutorial they’re using PyTorch to estimate damping from just 12 measurements of an oscillator’s motion.</p>
   </section>
 
   <section>
     <h2>Education and Recognition</h2>
-    <p>I earned my MTech in Design and Manufacturing from the National Institute of Technology Silchar, where I graduated with a CGPA of 9.88/10 and received the Best Student Award. I previously completed a B.E. in Mechanical Engineering at GM Institute of Technology, Visvesvaraya Technological University.</p>
-    <p>A fully funded City studentship supported my doctoral research from 2023 to June 2026. The <a href="{% post_url 2026-12-10-an-evening-at-drapers-hall-as-a-yeoman %}">City St George's, University of London Travelling Fellowship Award 2026</a> from the Worshipful Company of Tin Plate Workers alias Wire Workers supported my <a href="/talks/#wccm-2026">WCCM-ECCOMAS presentation in Munich</a>.</p>
-    <p>I am a Yeoman of the Company, a member of the Royal Aeronautical Society and an Associate Fellow of the Higher Education Academy.</p>
+    <p>I earned my BE in Mechanical Engineering at GM Institute of Technology, affiliated to Visvesvaraya Technological University. At the National Institute of Technology Silchar, I earned my MTech in Design and Manufacturing with a CGPA of 9.88/10 and received the Best Student Award.</p>
+    <p>A full studentship from City supported my PhD from 2023 to June 2026. The Worshipful Company of Tin Plate Workers alias Wire Workers awarded me the <a href="{% post_url 2026-12-10-an-evening-at-drapers-hall-as-a-yeoman %}">City St George’s, University of London Travelling Fellowship Award 2026</a>. It enabled me to present my work at <a href="/talks/#wccm-2026">WCCM-ECCOMAS in Munich</a>.</p>
+    <p>I’m a Yeoman of the Company, a member of the Royal Aeronautical Society and an Associate Fellow of the Higher Education Academy.</p>
   </section>
 
   <section>
-    <h2>Current Interests</h2>
-    <p>I am particularly interested in roles and collaborations involving differentiable simulation, scientific machine learning, computational mechanics, AI for engineering, and engineering research software. I work primarily with Python, PyTorch, CUDA-capable GPU workflows, finite elements, optimisation, and reproducible research tooling.</p>
+    <h2>Current Research</h2>
+    <p>I’m now exploring when a finite element solver can use a neural network’s prediction of damage and when it needs to redo the calculation. I’d like to work with engineers and experimentalists to see how differentiable solvers can speed up design and optimisation.</p>
+    <nav class="resource-links" aria-label="More about my work">
+      <a href="/publications/">{% include icon.html name="library-big" %}Publications</a>
+      <a href="/resume/">{% include icon.html name="briefcase-business" %}Career timeline</a>
+    </nav>
   </section>
 </article>

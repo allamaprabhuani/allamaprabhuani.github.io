@@ -79,11 +79,11 @@ layout: default
     {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
     <p class="tutorial-origin">Written by Allamaprabhu Ani for <a href="https://www.saponnusami.com/">Dr Sathiskumar Ponnusami</a>'s courses at <a href="https://www.qmul.ac.uk/">Queen Mary University of London</a>.</p>
     {% if page.notebook %}
-    <div class="tutorial-actions">
-      <a class="btn-action" target="_blank" rel="noopener" href="https://colab.research.google.com/github/allamaprabhuani/allamaprabhuani.github.io/blob/main/{{ page.notebook }}">▸ open in colab</a>
-      <a class="btn-action" href="/{{ page.notebook }}" download>↓ download .ipynb</a>
-      <a class="btn-action" target="_blank" rel="noopener" href="https://github.com/allamaprabhuani/allamaprabhuani.github.io/blob/main/{{ page.notebook }}">↗ view on github</a>
-    </div>
+    <nav class="resource-links tutorial-actions" aria-label="Notebook resources">
+      <a target="_blank" rel="noopener" href="https://colab.research.google.com/github/allamaprabhuani/allamaprabhuani.github.io/blob/main/{{ page.notebook }}">{% include icon.html name="play" %}Open in Colab</a>
+      <a href="/{{ page.notebook }}" download>{% include icon.html name="download" %}Download .ipynb</a>
+      <a target="_blank" rel="noopener" href="https://github.com/allamaprabhuani/allamaprabhuani.github.io/blob/main/{{ page.notebook }}">{% include icon.html name="github" %}View on GitHub</a>
+    </nav>
     {% endif %}
   </header>
   <div class="post-body">
