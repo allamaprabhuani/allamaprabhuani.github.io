@@ -504,11 +504,6 @@ h3 {
 
 p { margin: 0 0 14px; }
 .muted { color: var(--muted); font-size: 0.94em; }
-.uk-work-status {
-  margin: 14px 0 0;
-  font: 400 .94rem/1.55 var(--font-ui);
-  text-wrap: balance;
-}
 
 .hero { padding-bottom: 8px; }
 .hero-row { display: flex; gap: 36px; align-items: flex-start; }
