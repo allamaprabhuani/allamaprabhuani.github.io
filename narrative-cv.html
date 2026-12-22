@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Narrative CV
-description: Narrative CV of Allamaprabhu Ani, a PhD candidate in computational mechanics, differentiable simulation, and scientific machine learning.
+description: Allamaprabhu Ani researches computational mechanics and scientific machine learning. He holds a UK Global Talent visa endorsed by UK Research and Innovation (UKRI).
 permalink: /narrative-cv/
 ---
 
@@ -11,6 +11,7 @@ permalink: /narrative-cv/
   "@type": "Person",
   "@id": "https://allamaprabhuani.github.io/#person",
   "name": "Allamaprabhu Ani",
+  "description": {{ page.description | jsonify }},
   "award": [
     "City St George's, University of London Travelling Fellowship Award 2026",
     "School of Science and Technology Dean's Award for Outstanding Teaching Support (2026)",
@@ -23,6 +24,7 @@ permalink: /narrative-cv/
   <p class="footer-kicker">curriculum vitae</p>
   <h1>Narrative CV</h1>
   <p class="muted">Allamaprabhu Ani &middot; London, United Kingdom</p>
+  {% include uk-work-status.html %}
 </header>
 
 <div class="narrative-cv-actions" aria-label="CV links">
